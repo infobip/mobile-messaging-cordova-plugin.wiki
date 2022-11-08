@@ -1,0 +1,43 @@
+# Welcome to the Mobile Messaging Cordova Plugin wiki!
+
+Mobile Messaging SDK is designed and developed to easily enable push notification channel in your mobile application. In almost no time of implementation you get push notification in your application and access to the features of [Infobip IP Messaging Platform](https://portal.infobip.com).
+
+## Getting started guides
+* [Quick start guide](https://github.com/infobip/mobile-messaging-cordova-plugin#quick-start-guide)
+* Migration guides
+  - [Migration guide to version 3.x.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-3.x.x)
+  - [Migration guide to version 2.2.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-2.2)
+  - [Migration guide to version 1.x.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-1.x.x)
+* [Example application guide](How-to-start-Example-application)
+
+## Features and APIs
+
+* [Library events](Library-events)
+* [User profile](User-profile)
+  - [Users and installations](Users-and-installations)
+  - [Events](Events)
+* Messages and notifications management
+  - [Mark messages as seen](Message-seen-status)
+  - [Message storage](Message-storage)
+  - [Delivery improvements and rich content notifications](Delivery-improvements-and-rich-content-notifications)
+  - [Interactive notifications](Interactive-notifications)
+  - [In-app notifications](In-app-notifications)
+* [Geofencing](Geofencing)
+* [Privacy settings](Privacy-settings)
+* [In-app chat](In%E2%80%90app-chat)
+* [Troubleshooting](Troubleshooting)
+
+## FAQ
+
+* [How to open application webView on message tap](How-to-open-application-webView-on-message-tap)
+* [What if my android build fails after adding the SDK](What-if-my-android-build-fails-after-adding-the-SDK)
+* [How do I get Infobip's unique (push registration) ID](How-do-I-get-Infobip's-unique-(push-registration)-ID)
+* [How to archive my app with command line](How-to-archive-my-app-with-command-line)
+* [How do I handle Google services - related errors on Android during initialization](How-do-I-handle-Google-services---related-errors-on-Android-during-initialization)
+* [How to define specific action on notification or in-app primary button tap(open url, deeplink)?](How-to-define-specific-action-on-notification-or-in-app-primary-button-tap(open-url,-deeplink)%3F)
+* [How to start Example application](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/How-to-start-Example-application)
+* [How to use "deeplink" to land user to a particular app page?](How-to-use-%22deeplink%22-to-land-user-to-a-particular-app-page%3F)
+* [How to enable logging on iOS](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/How-to-enable-logging-on-iOS)
+* [How to use Google Services Gradle plugin](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/How-to-use-Google-Services-Gradle-plugin)
+* [How to create .ipa from command line](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/How-to-create-.ipa-file-from-command-line)
+* [How to fix issue after updating the version of Xcode (Module compiled with Swift x.x.x cannot be imported by the Swift y.y.y)](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/How-to-fix-issue-after-updating-the-version-of-Xcode-(Module-compiled-with-Swift-x.x.x-cannot-be-imported-by-the-Swift-y.y.y))

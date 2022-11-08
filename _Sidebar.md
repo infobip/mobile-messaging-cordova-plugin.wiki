@@ -1,0 +1,21 @@
+## Features and APIs
+
+* [Library events](Library-events)
+* [User profile](User-profile)
+  - [Users and installations](Users-and-installations)
+  - [Events](Events)
+* Messages and notifications management
+  - [Mark messages as seen](Message-seen-status)
+  - [Message storage](Message-storage)
+  - [Delivery improvements and rich content notifications](Delivery-improvements-and-rich-content-notifications)
+  - [Interactive notifications](Interactive-notifications)
+  - [In-app notifications](In-app-notifications)
+* [Geofencing](Geofencing)
+* [Privacy settings](Privacy-settings)
+* [In-app chat](In%E2%80%90app-chat)
+* Migration guides
+  - [Migration guide to version 1.x.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-1.x.x)
+  - [Migration guide to version 2.2.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-2.2)
+* [Troubleshooting](Troubleshooting)
+
+#### [FAQ](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki#faq)
