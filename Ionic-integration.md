@@ -79,7 +79,7 @@ import {Message, MobileMessaging, UserData} from '@ionic-native/mobile-messaging
   on(event: Event): Observable<Message>
 
   /**
-   * Un register from MobileMessaging library event.
+   * Unregister from MobileMessaging library event.
    *
    * @param {String} eventName
    * @param {Function} handler will be unregistered from event
