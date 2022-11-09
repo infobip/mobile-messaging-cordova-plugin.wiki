@@ -70,7 +70,7 @@ import {Message, MobileMessaging, UserData} from '@ionic-native/mobile-messaging
   ) 
 
   /**
-   * Register to event coming from MobileMessaging library.
+   * Register to event coming from MobileMessaging library
    *
    * @param event
    */
