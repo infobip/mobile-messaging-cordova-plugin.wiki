@@ -24,9 +24,11 @@ MobileMessaging.init({
 # Display In-app chat view
 Call `showChat` method. 
 By default in-app chat screen will be displayed with toolbar and back button at the left corner for closing the screen.
+
 ```
 MobileMessaging.showChat(null)
 ```
+
 <table class="image">
 <tr>
 <td width=50%><img src="images/InAppChat-Android.png?raw=true" alt="android_chat_screen"/></td>
@@ -65,6 +67,7 @@ MobileMessaging.setupiOSChatSettings({
         navigationBarTitleColor: '#FF0000',
 })
 ```
+
 ## Android
 You will need to add `IB_AppTheme.Chat` in `config.xml`.
 ```
@@ -81,7 +84,7 @@ You will need to add `IB_AppTheme.Chat` in `config.xml`.
 ```
 
 To customize title add `ib_chat_view_title` to `config.xml`
-```
+```xml
     <platform name="android">
     ...
         <config-file target="res/values/strings.xml" parent="/*">
@@ -92,7 +95,7 @@ To customize title add `ib_chat_view_title` to `config.xml`
 # Handle notification taps
 Mobile Messaging Plugin has `notificationTapped` event, which will be sent when user opens the app by tapping on the notification alert. Note that chat messages may be recognised by `chat` attribute:
 
-```
+```javascript
 MobileMessaging.register("notificationTapped", function(message) {
   if (message.chat) {
      console.log('Chat message tapped', message);
@@ -108,7 +111,7 @@ For sending attachments you will need to add additional permissions
 
 - For Android add this code in to `config.xml` [More info about Android permissions](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#sending-attachments)
 
-```
+```xml
     <platform name="android">
         ...
         <config-file target="AndroidManifest.xml" parent="/*" xmlns:android="http://schemas.android.com/apk/res/android">
@@ -125,7 +128,7 @@ For saving attachments to photo library you will need to add additional permissi
 
 - For Android add this code in to `config.xml` [More info about Android permissions](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#attachments-preview)
 
-```
+```xml
     <platform name="android">
         ...
         <config-file target="AndroidManifest.xml" parent="/*" xmlns:android="http://schemas.android.com/apk/res/android">
@@ -142,14 +145,14 @@ For saving attachments to photo library you will need to add additional permissi
 
 Starting from version 2.3.0, new API is available to get and reset current unread chat push messages counter. The counter increments each time the application receives chat push message (this usually happens when chat screen is inactive or the application is in background/terminated state).
 In order to get current counter value use following API:
-```js
+```javascript
 MobileMessaging.getMessageCounter((result) => {
     console.log('Counter: ' + result);
 });
 ```
 
 MobileMessaging SDK automatically resets the counter to 0 whenever user opens the chat screen. However, use the following API in case you need to manually reset the counter:
-```js
+```javascript
 MobileMessaging.resetMessageCounter();
 ```
 
@@ -158,8 +161,8 @@ You can register to event `inAppChat.unreadMessageCounterUpdated`, in order to g
 # Changing localization
 The predefined messages prompted within the In-app chat (such as status updates, button titles, input field prompt) by default are localized using system locale setting, but can be easily changed providing your locale string with the following formats: "es_ES", "es-ES", "es".
 
-```js
-MobileMessaging.setLanguage('es', function(error) {
+```javascript
+MobileMessaging.setLanguage('es', function (error) {
     console.log("Error set language: " + error);
 });
 ```
@@ -176,10 +179,10 @@ There are tree parameters:
 3. Error callback.
 
 Usage:
-```js
+```javascript
 MobileMessaging.sendContextualData(
   '{"test_attribute_string":"test_attribute_value"}',
   true,
-  function(){}
+  function () {}
 );
 ```

@@ -15,21 +15,21 @@ Will be opened automatically without additional coding for both iOS and Android 
 * iOS - provide `webViewSettings` inside `ios` in configuration, while initializing MobileMessaging. 
 ```javascript
 MobileMessaging.init(
-{
-      ...
-      ios: {
+    {
           ...
-          webViewSettings: {
-              title: "Title", //Custom title
-              barTintColor: '#ffffff', //Toolbar color
-              titleColor: '#000000', //Toolbar title color
-              tintColor: '#000000', //Toolbar button color
+          ios: {
+              ...
+              webViewSettings: {
+                  title: "Title", //Custom title
+                  barTintColor: '#ffffff', //Toolbar color
+                  titleColor: '#000000', //Toolbar title color
+                  tintColor: '#000000', //Toolbar button color
+              },
           },
-      },
-},
-function(error) {
-      console.log('Init error: ' + error.description);
-}
+    },
+    function (error) {
+          console.log('Init error: ' + error.description);
+    }
 );
 ```
 
@@ -46,7 +46,7 @@ Will be opened automatically without additional coding for both iOS and Android 
 ## Message object
 
 `message` object will contain following fields, depending on action, which is used.
-```
+```json
 message: {
     ...
     browserUrl: <string, url to open in browser>,

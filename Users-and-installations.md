@@ -37,6 +37,18 @@ MobileMessaging.fetchInstallation(function(installation) {
 });
 ```
 
+<details><summary>expand to see Ionic code</summary>
+<p>
+
+```typescript
+MobileMessaging.fetchInstallation().then(function(installation) {
+  // Here you can use the installation object
+});
+```
+
+</p>
+</details>
+
 Moreover all current user installations are available under user profile.
 
 ```javascript
@@ -58,6 +70,21 @@ MobileMessaging.getInstallation(function(installation) {
 });
 ```
 
+<details><summary>expand to see Ionic code</summary>
+<p>
+
+```typescript
+MobileMessaging.getInstallation().then(function(installation) {
+  installation.isPushRegistrationEnabled = false;
+  MobileMessaging.saveInstallation(installation).then(function(updatedInstallation) {
+    // Here you can use updated installation
+  });
+});
+```
+
+</p>
+</details>
+
 ### Setting installation as primary
 
 Since a single user profile on Infobip Portal can have one or more mobile devices with the application installed,y ou might want to mark one of such devices as a primary device and send push messages only to this device (i.e. receive bank authorization codes only on one device). For this particular use-case and other similar use-cases you can use APIs provided by Mobile Messaging SDK.
@@ -71,14 +98,42 @@ MobileMessaging.getInstallation(function(installation) {
 });
 ```
 
+<details><summary>expand to see Ionic code</summary>
+<p>
+
+```typescript
+MobileMessaging.getInstallation().then(function(installation) {
+  installation.isPrimaryDevice = true;
+  MobileMessaging.saveInstallation(installation).then(function(updatedInstallation) {
+    // Here you can use updated installation
+  });
+});
+```
+
+</p>
+</details>
+
 You can set/reset primary setting for any other installation of a current user:
 
 ```javascript
-String pushRegId = < Push Registration ID of another installation >;
+var pushRegId = `<Push Registration ID of another installation>`;
 MobileMessaging.setInstallationAsPrimary(pushRegId, true, function() {
     // Success callback
 });
 ```
+
+<details><summary>expand to see Ionic code</summary>
+<p>
+
+```typescript
+var pushRegId: String = `<Push Registration ID of another installation>`;
+MobileMessaging.setInstallationAsPrimary(pushRegId, true).then(function() {
+  // Success callback
+});
+```
+
+</p>
+</details>
 
 ### Custom attributes
 
@@ -92,6 +147,21 @@ MobileMessaging.getInstallation(function(installation) {
     });
 });
 ```
+
+<details><summary>expand to see Ionic code</summary>
+<p>
+
+```typescript
+MobileMessaging.getInstallation().then(function(installation) {
+  installation.customAttributes = { OneTimePasswords: true };
+  MobileMessaging.saveInstallation(installation).then(function(updatedInstallation) {
+    // Here you can use updated installation
+  });
+});
+```
+
+</p>
+</details>
 
 These custom attributes can be seen under push destination on portal:
 
@@ -112,6 +182,23 @@ MobileMessaging.fetchUser(
     }
 );
 ```
+
+<details><summary>expand to see Ionic code</summary>
+<p>
+
+```typescript
+MobileMessaging.fetchUser().then(
+        function(user) {
+          // Here you can use fetched user instance
+        },
+        function(error) {
+          // Error handling
+        }
+);
+```
+
+</p>
+</details>
 
 ### Personalization: phone numbers, emails and external user ID
 
@@ -141,9 +228,32 @@ MobileMessaging.saveUser(
 );
 ```
 
+<details><summary>expand to see Ionic code</summary>
+<p>
+
+```typescript
+var user = {
+  phones: ["79210000000"],
+  emails: ["john.doe@infobip.com"],
+  externalUserId: "ExternalId",
+};
+
+MobileMessaging.saveUser(user).then(
+    function(user) {
+      // Here you can use updated instance of the user
+    },
+    function(err) {
+      // Error handling
+    }
+);
+```
+
+</p>
+</details>
+
 Please note that saving user with personal data that already belongs to another user (e.g. saving phone when another user is already saved with this phone) will result in an `USER_MERGE_INTERRUPTED` error. If you really want personalize current app installation with another existing user (e.g during relogin or login operation) please use our Personalize API.
 
-```java
+```javascript
 var userIdentity = {
     phones: ["79210000000"],
     emails: ["john.doe@infobip.com"],
@@ -153,6 +263,23 @@ MobileMessaging.personalize({ userIdentity: userIdentity }, function() {
     // Success callback
 });
 ```
+
+<details><summary>expand to see Ionic code</summary>
+<p>
+
+```typescript
+var userIdentity = {
+  phones: ["79210000000"],
+  emails: ["john.doe@infobip.com"],
+  externalUserId: "ExternalId",
+}
+MobileMessaging.personalize({ userIdentity: userIdentity }).then(function() {
+  // Success callback
+});
+```
+
+</p>
+</details>
 
 #### External User ID
 
@@ -168,14 +295,39 @@ MobileMessaging.depersonalize(function() {
 });
 ```
 
+<details><summary>expand to see Ionic code</summary>
+<p>
+
+```typescript
+MobileMessaging.depersonalize().then(function() {
+
+});
+```
+
+</p>
+</details>
+
 You also can depersonalize any installation that is personalized with the current user (perform remote logout).
 
 ```javascript
-var pushRegId = < push reg id of another installation of user >
+var pushRegId = `<push reg id of another installation of user>`
 MobileMessaging.depersonalizeInstallation(pushRegId, function() {
     // Success callback
 });
 ```
+
+<details><summary>expand to see Ionic code</summary>
+<p>
+
+```typescript
+var pushRegId: String = `<push reg id of another installation of user>`
+MobileMessaging.depersonalizeInstallation(pushRegId).then(function() {
+  // Success callback
+});
+```
+
+</p>
+</details>
 
 **Q: When should I log out my users?**
 **A: Application users can (and probably should) be logged out if the app meets all the following conditions:**
@@ -188,7 +340,7 @@ MobileMessaging.depersonalizeInstallation(pushRegId, function() {
 
 If you want previous personalization to be reset, in other words, you want current users other installations to depersonalized, SDK allows you to do this by providing a special argument: `forceDepersonalize`.
 
-```java
+```javascript
 var userIdentity = {
     phones: ["79210000000"],
     emails: ["john.doe@infobip.com"],
@@ -198,6 +350,23 @@ MobileMessaging.personalize({ userIdentity: userIdentity, forceDepersonalize: tr
     // Success callback
 });
 ```
+
+<details><summary>expand to see Ionic code</summary>
+<p>
+
+```typescript
+var userIdentity = {
+  phones: ["79210000000"],
+  emails: ["john.doe@infobip.com"],
+  externalUserId: "ExternalId",
+};
+MobileMessaging.personalize({ userIdentity: userIdentity, forceDepersonalize: true }).then(function() {
+  // Success callback
+});
+```
+
+</p>
+</details>
 
 ### Standard attributes
 
@@ -214,6 +383,24 @@ MobileMessaging.saveUser(user, function(user) {
     // Here you can use updated user instance
 });
 ```
+
+<details><summary>expand to see Ionic code</summary>
+<p>
+
+```typescript
+var user = {
+  firstName: "John",
+  lastName: "Doe",
+  gender: "Male",
+  birthday: "1968-02-10",
+};
+MobileMessaging.saveUser(user).then(function(user) {
+  // Here you can use updated user instance
+});
+```
+
+</p>
+</details>
 
 ### Custom attributes
 
@@ -242,10 +429,44 @@ var user = {
         }]
     }
 };
+
 MobileMessaging.saveUser(user, function(user) {
 
 });
 ```
+
+<details><summary>expand to see Ionic code</summary>
+<p>
+
+```typescript
+var user = {
+  customAttributes: {
+    favoriteMeal: "pizza",
+    bootSize: 9,
+    installationDate: "2019-01-01",
+    lastVisitDateTime: "2020-12-01T08:50:18Z",
+    isSubscribed: true,
+    height: null,
+    favsList: [{
+      id: "1",
+      price: 99.99,
+      sale: true
+    },
+      {
+        id: "2",
+        price: 149.99,
+        sale: false
+      }]
+  }
+};
+
+MobileMessaging.saveUser(user).then(function(user) {
+
+});
+```
+
+</p>
+</details>
 
 With this data, you can segment users by using [Segments](https://portal.infobip.com/people/segments) and target them by their custom attribute values:
 <center><img src="images/TargetSubscriptions.png" alt="Create a Segment"/></center>
@@ -270,6 +491,21 @@ MobileMessaging.saveUser(user, function(user) {
     // Here you can use updated user instance
 });
 ```
+
+<details><summary>expand to see Ionic code</summary>
+<p>
+
+```typescript
+var user = {
+  tags: ["Promotions", "Transactions"]
+};
+MobileMessaging.saveUser(user).then(function(user) {
+  // Here you can use updated user instance
+});
+```
+
+</p>
+</details>
 
 Afterwards you will see these tags in a user profile and will be able to segment such users when sending targeted messages or campaigns.
 

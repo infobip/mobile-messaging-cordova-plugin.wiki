@@ -132,7 +132,7 @@ Tapping the action will trigger `actionTapped` [event](https://github.com/infobi
 
 For predefined category 'mm_accept_decline' you can handle 'mm_accept' action like this:
 ```javascript
-MobileMessaging.register("actionTapped", function(message, actionId, text) {
+MobileMessaging.register('actionTapped', function (message, actionId, text) {
     // handle 'mm_accept' action of predefined category
     if (message.category === 'mm_accept_decline' && actionId === 'mm_accept') {
         utils.log('Accept button was pressed for message: ' + JSON.stringify(message));

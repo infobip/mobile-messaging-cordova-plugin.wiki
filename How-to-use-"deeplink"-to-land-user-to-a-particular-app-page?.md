@@ -16,50 +16,49 @@ To send message with `deeplink` parameter you can use [Portal](https://portal.in
 ## Create screens, which will be opened by the deeplink
 In the Example app we have [settings screen](https://github.com/infobip/mobile-messaging-cordova-plugin/blob/master/example/www/js/settings/screen-settings.js) with name `SETTINGS_SCREEN`
 These screen added to `screens` list:
-```js
-    init: function() {
-            ...
-            this.addScreen(SettingsScreen);
-            ...
-        },
-
-        addScreen: function(screen) {
-            ...
-            this.screens[screen.NAME] = screen;
-            ...
-        },
+```javascript
+    init: function () {
+        ...
+        this.addScreen(SettingsScreen);
+        ...
+    },
+    addScreen: function(screen) {
+        ...
+        this.screens[screen.NAME] = screen;
+        ...
+    },
 ```
 
 ## Implement deeplinks handling method
 In the Example app `handleDeeplinkEvent` method implemented in [app.js](https://github.com/infobip/mobile-messaging-cordova-plugin/blob/master/example/www/js/app.js):
 
-```js
-         handleDeeplinkEvent: function (deeplink) {
-            if (!deeplink) {
-                utils.log('Deeplink is not provided');
-                return;
-            }
-            var pathSegments = new URL(deeplink).pathname.split('/');
-            for (var pathSegment of pathSegments) {
-                if (pathSegment && this.screens[pathSegment]) {
-                    this.show(pathSegment);
-                }
+```javascript
+    handleDeeplinkEvent: function (deeplink) {
+        if (!deeplink) {
+            utils.log('Deeplink is not provided');
+            return;
+        }
+        var pathSegments = new URL(deeplink).pathname.split('/');
+        for (var pathSegment of pathSegments) {
+            if (pathSegment && this.screens[pathSegment]) {
+                this.show(pathSegment);
             }
         }
+    }
 ```
 
 ## Handle deeplink on `notificationTapped` event.
 Register for `notificationTapped` event and call `handleDeeplinkEvent` method.
-```js
-        registerForEvents: function() {
-            var _this = this;
-            MobileMessaging.register("notificationTapped", function(message) {
-                if (!message.deeplink) {
-                    return;
-                }
-                _this.handleDeeplinkEvent(message.deeplink);
-            });
-        },
+```javascript
+    registerForEvents: function () {
+        var _this = this;
+        MobileMessaging.register("notificationTapped", function(message) {
+            if (!message.deeplink) {
+                return;
+            }
+            _this.handleDeeplinkEvent(message.deeplink);
+        });
+    }
 ```
 
 ## Handle application opening by the deeplink
@@ -105,13 +104,13 @@ In example Android application is registered for `com.infobip.mobilemessaging` s
 
 ### Handle deeplink on events
 To handle deeplink if application opened by deeplink, register for `deeplink` event and call `handleDeeplinkEvent`:
-```js
-        registerForEvents: function() {
-            ...
-            MobileMessaging.register("deeplink", function(deeplinkPath) {
-                _this.handleDeeplinkEvent(deeplinkPath);
-            });
-        },
+```javascript
+    registerForEvents: function() {
+        ...
+        MobileMessaging.register("deeplink", function(deeplinkPath) {
+            _this.handleDeeplinkEvent(deeplinkPath);
+        });
+    },
 ```
 
 Full source code can be found in [example application](https://github.com/infobip/mobile-messaging-cordova-plugin/tree/master/example).

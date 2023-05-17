@@ -25,14 +25,14 @@ The Event needs to be first defined on the [Portal](https://portal.infobip.com/p
 According to this event definition, the resulting event can be initialized within your app as follows:
 ```javascript
 let event = {
-        "definitionId": "EventExample",
-        "properties": {
-          "stringAttribute": "string",
-          "numberAttribute": 1,
-          "dateAttribute": "2020-02-26T09:41:57Z",
-          "booleanAttribute": true
-        }
-      }
+  "definitionId": "EventExample",
+  "properties": {
+    "stringAttribute": "string",
+    "numberAttribute": 1,
+    "dateAttribute": "2020-02-26T09:41:57Z",
+    "booleanAttribute": true
+  }
+}
 ```
 In order to send the event to the server, you have two options to choose from:
 
@@ -40,10 +40,24 @@ In order to send the event to the server, you have two options to choose from:
     ```javascript
     mobileMessaging.submitEventImmediately(
         event,
-        function() { /* will be called on success */ },
-        function(error) { /* handle error if it's present */ },
+        function () { /* will be called on success */ },
+        function (error) { /* handle error if it's present */ },
     );
     ```
+
+    <details><summary>expand to see Ionic code</summary>
+    <p>
+   
+    ```typescript
+    mobileMessaging.submitEventImmediately().subscribe({
+        next (event) { /* will be called on success */ },
+        error (error) { /* handle error if it's present */ },
+    });
+    ```
+   
+    </p>
+    </details>
+    
     in this case you have to handle possible connection or server errors, do retries yourself.
 
 2. Using `submitEvent` API without the callback argument:
