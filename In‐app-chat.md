@@ -1,4 +1,18 @@
+# DEPRECATED
+
+### Chat part of the library has been deprecated and will not be maintained further. Last library version with chat support is [2.5.1](https://github.com/infobip/mobile-messaging-cordova-plugin/releases/tag/2.5.1).
+
+To continue using Infobip's Mobile Messaging solutions with the newest features and bug fixes, you can check out our other SDKs:
+
+- [Android SDK](https://github.com/infobip/mobile-messaging-sdk-android)
+- [Huawei SDK](https://github.com/infobip/mobile-messaging-sdk-huawei)
+- [iOS SDK](https://github.com/infobip/mobile-messaging-sdk-ios)
+- [Flutter plugin](https://github.com/infobip/mobile-messaging-flutter-plugin)
+- [React Native plugin](https://github.com/infobip/mobile-messaging-react-native-plugin)
+
 **Find more info about Live chat product on [Infobip docs](https://www.infobip.com/docs/live-chat).**
+
+---
 
 - [Intro](#intro)
 - [Display In-app chat view](#display-in-app-chat-view)
