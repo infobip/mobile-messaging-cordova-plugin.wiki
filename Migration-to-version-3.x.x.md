@@ -1,8 +1,8 @@
 ### Changes for Android platform
-We've migrated Android MobileMessaging SDK used within the plugin to [AndroidX](https://developer.android.com/jetpack/androidx/migrate), changed `com.google.firebase:firebase-messaging` to `22.0.0` version which has some breaking changes, changed `com.google.android.gms:play-services-location` version to `18.0.0`.
+We've migrated Android MobileMessaging SDK used within the plugin to [AndroidX](https://developer.android.com/jetpack/androidx/migrate), changed `com.google.firebase:firebase-messaging` to `22.0.0` version which has some breaking changes.
 
 ### Changes in Huawei platform
-We've migrated Huawei MobileMessaging SDK used within the plugin to [AndroidX](https://developer.android.com/jetpack/androidx/migrate), changed `com.huawei.hms:push` to `6.3.0.302`. However for 3.0.0-rc versions geofencing module isn't yet supported on huawei, because huawei geo library used within Huawei MobileMessaging SDK needs to be migrated to the newer version.
+We've migrated Huawei MobileMessaging SDK used within the plugin to [AndroidX](https://developer.android.com/jetpack/androidx/migrate), changed `com.huawei.hms:push` to `6.3.0.302`.
 
 #### Changes in Android SDK versions:
  * min supported version was changed from 14 to 22
@@ -37,4 +37,8 @@ Starting from [3.0.0-rc1](https://github.com/infobip/mobile-messaging-cordova-pl
 
 #### Geofencing changes
 
-Geofencing feature isn't yet enabled in rc releases, it'll be updated later.
+Geofencing feature is no longer supported from version 3.0.0 onwards.
+
+#### In-app chat
+
+In-app chat is deprecated from version 2.5.1 onwards. 

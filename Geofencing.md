@@ -1,3 +1,7 @@
+# DEPRECATED
+
+### Geofencing part of the library has been deprecated and will not be maintained further. Last library version with geofencing support is [2.5.1](https://github.com/infobip/mobile-messaging-cordova-plugin/releases/tag/2.5.1).
+
 It is possible to enable geofencing engine inside Mobile Messaging. In this case `geofencingEnabled` shall be set to true in [initialization configuration](https://github.com/infobip/mobile-messaging-cordova-plugin#initialization-configuration). Appropriate permissions should be also requested or configured for your application prior to initialization of library. Initialization will fail if there are no appropriate permissions.
 
 ### Android
