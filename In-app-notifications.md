@@ -1,4 +1,56 @@
-In-app notifications are alerts shown in foreground when user opens the app. [Modal](#modal) supported since 0.7.0. [Banner](#banner) supported since 1.0.0.
+* [Intro](#intro)
+* [Full-featured In-app notifications](#full-featured-in-app-notifications)
+    * [Enabling Full-featured In-apps](#enabling-full-featured-in-apps)
+    * [Android](#android)
+    * [iOS](#ios)
+* [Basic In-app notifications](#basic-in-app-notifications)
+    * [Usage](#usage)
+        * [Send message](#send-message)
+    * [Modal](#modal)
+    * [Banner](#banner)
+* [Handling actions](#handling-actions)
+
+
+## Intro
+
+In-app messages are a type of communication tool with mobile users that includes banners, pop-ups, and other formats that appear on the screen of mobile applications while end users are interacting with them.
+
+## Full-featured In-app notifications
+
+Feature is available from [4.0.0](https://github.com/infobip/mobile-messaging-cordova-plugin/releases/tag/4.0.0) version.
+
+### Enabling Full-featured In-apps
+
+Full-featured In-app notifications are disabled by default. When disabled, the `MMNotificationMessageReceived` event will still be triggered, but the In-app won't be processed nor displayed within WebView.
+> ### Notice
+> Enabling this feature also enables JavaScript execution on the webView for the feature proper work.
+
+To set up Full-featured In-app for the [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-cordova-plugin) plugin, add `fullFeaturedInAppsEnabled: true` into your `app.js` configuration:
+```javascript
+/**
+ * Initializing MobileMessaging plugin here
+ */
+initMobileMessaging: function() {
+  MobileMessaging.init({
+            applicationCode: APP_CODE,
+            ...
+            fullFeaturedInAppsEnabled: true,
+            ...
+  );
+}
+``` 
+
+### Android
+
+For more information about Full-featured In-app notifications on Android platform, please refer to [Android SDK Full-Featured In-apps documentation](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In-app-notifications#full-featured-in-app-notifications)
+
+### iOS
+
+For more information about Full-featured In-app notifications on iOS platform, please refer to [iOS SDK Full-Featured In-apps documentation](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/In-app-notifications#full-featured-in-app-notifications)
+
+## Basic In-app notifications
+
+Basic In-app notifications are alerts shown in foreground when user opens the app. [Modal](#modal) supported since 0.7.0. [Banner](#banner) supported since 1.0.0.
 
 ## Usage
 ### Send message
@@ -44,3 +96,28 @@ Temporary banners will simply appear at the top of your screen and then disappea
 **iOS specific**: It is worth to mention that unlike modal notifications, banner notifications will be also added to Notification Center if not any actions were performed by user.
 
 <img src="https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Images/banner_notification_center.png?raw=true" alt="In app banner in iOS notification center" width="250px"/>
+
+## Handling actions
+
+The following on-tap actions are supported for the Banner and for the action buttons of other In-app notification types:
+
+- Open URL in browser
+- Open URL within the webView
+- [Open page in mobile app](How-to-use-"deeplink"-to-land-user-to-a-particular-app-page?)
+
+More information can be found on the [How to define specific action on notification or in-app primary button tap(open url, deeplink)?](How-to-define-specific-action-on-notification-or-in-app-primary-button-tap(open-url,-deeplink)%3F)
+
+Additionally, MobileMessaging plugin will trigger:
+
+- `notificationTapped` [event](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Library-events) if user tapped the banner In-app notification
+- `actionTapped` [event](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Library-events) if user tapped action button of the Pop-up or Fullscreen notification
+
+Example of handling `actionTapped` event in `app.js`:
+```javascript
+
+MobileMessaging.register("actionTapped", function(message) {
+  eventData => {
+    console.log('Event received', eventData);
+  }
+});
+```
