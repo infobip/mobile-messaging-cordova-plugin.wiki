@@ -18,6 +18,9 @@
 * Migration guides
   - [Migration guide to version 1.x.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-1.x.x)
   - [Migration guide to version 2.2.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-2.2)
+  - [Migration guide to version 3.x.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-3.x.x)
+  - [Migration guide to version 4.x.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-4.x.x)
+  - [Migration guide to version 4.1.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-4.1.x)
 * [Troubleshooting](Troubleshooting)
 
 #### [FAQ](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki#faq)
