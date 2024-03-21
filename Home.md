@@ -26,6 +26,8 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
   - [Delivery improvements and rich content notifications](Delivery-improvements-and-rich-content-notifications)
   - [Interactive notifications](Interactive-notifications)
   - [In-app notifications](In-app-notifications)
+* [Inbox](Inbox)
+  - [Inbox authorization](Inbox-authorization)
 * [Geofencing](Geofencing)
 * [Privacy settings](Privacy-settings)
 * [In-app chat](In%E2%80%90app-chat)
