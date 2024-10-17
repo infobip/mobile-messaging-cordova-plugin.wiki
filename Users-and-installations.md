@@ -2,11 +2,12 @@
 
 - [Terminology](#terminology)
 - [Installation](#installation)
+  * [How to find a specific installation on Infobip portal](#how-to-find-a-specific-installation-on-infobip-portal)
   * [Enabling/disabling push registration](#enablingdisabling-push-registration)
   * [Setting installation as primary](#setting-installation-as-primary)
   * [Custom attributes](#custom-attributes)
 - [User](#user)
-  * [Personalization: phone numbers, emails and external user ID](#personalization-phone-numbers-emails-and-external-user-id)
+  * [Personalization: external user ID, emails and phone numbers](#personalization-external-user-id-emails-and-phone-numbers)
     + [External User ID](#external-user-id)
     + [Depersonalization](#depersonalization)
     + [Personalize with force depersonalization](#personalize-with-force-depersonalization)
@@ -18,16 +19,16 @@
 
 Mobile Messaging SDK employs specific terms in order to address different type of information that you can synchronize towards Infobip Platform. You will see `User` and `Installation` terms in the SDK similarly to what you can see at [People section](https://portal.infobip.com/people/people) at Infobip Portal.
 
-<center><img src="images/UserAndInstallation.png" alt="Seaching for user profile"></center>
+<center><img src="images/UserAndInstallation.png" alt="Searching for user profile"></center>
 
-* `Installation` is a specific installation of your application. You can see it as `Mobile App Messaging (Push Notifications)` destination under "Contact Information" tab of a user profile. A single user can have zero or more installations of different applications. You can change some specific settings of each installation of a user, add `Custom attributes` to it or do a remote `Logout` of a specific installation.
+* `Installation` is a specific installation of your application. Each application installation on a device receives unique installation ID - `pushRegistrationId`. `pushRegistrationId` is a permanent ID assigned to the app once it’s launched up until the moment it’s uninstalled from the device. In this documentation, the terms 'installation' and 'push registration' are used interchangeably and denote the same concept. You can see it as `Mobile App Messaging (Push Notifications)` destination under `Contact Information` tab of a user profile. A single user can have zero or more installations of different applications. You can change some specific settings of each installation of a user, add `Custom attributes` to it or do a remote `Logout` of a specific installation.
 * `User` represents a single person profile with `Standard attributes`, `Custom attributes` and `Tags` which you can set via the SDK.
 
 Both user and installation objects are initialized once Mobile Messaging SDK is successfully started.
 
 ## Installation
 
-`Installation` is a specific installation (or instance) of your application on a user's device. One user can have multiple installations.
+`Installation` is a specific installation (or instance) of your application on a user's device. Standard attributes and their descriptions are available in [docs](https://www.infobip.com/docs/mobile-app-messaging/mobile-audience-profiling#application-install-default-system-data-and-standard-attributes), code - [Installation](https://github.com/infobip/mobile-messaging-cordova-plugin/blob/master/www/MobileMessagingCordova.js#L291). One user can have multiple installations.
 
 You can get current installation details from server using function `MobileMessaging.fetchInstallation(callback, errorCallback)`:
 
@@ -49,13 +50,17 @@ MobileMessaging.fetchInstallation().then(function(installation) {
 </p>
 </details>
 
-Moreover all current user installations are available under user profile.
+Moreover all current users' installations are available under user profile:
 
 ```javascript
 var user = ...;
 
 var installations = user.installations;
 ```
+
+### How to find a specific installation on Infobip Portal
+Infobip creates an empty user profile as soon as device registers on the platform. Afterwards you should be able to find this user profile at [Infobip Portal](https://portal.infobip.com/people/people) using for example `pushRegistrationId` (or other attributes, such as phone number, in case the installation was personalized) provided via the SDK:
+<center><img src="images/SearchPerson.png" alt="Searching for user profile"></center>
 
 ### Enabling/disabling push registration
 
@@ -203,66 +208,53 @@ MobileMessaging.fetchUser().then(
 </p>
 </details>
 
-### Personalization: phone numbers, emails and external user ID
+### Personalization: external user ID, emails and phone numbers
 
-Each user can have `Phone numbers`, `Emails` and `External user ID`. These fields are unique identifiers of a user profile on Infobip platform and provide capability to **personalize** any app installation with a user profile. The platform provides data grouping functions based on these parameters. For example, if two installations of a particular app will try to save the same `Phone number`, then both of them will be collected under a single user. `Phone number`, `Email` and `External user ID` are also widely used when targeting users with messages across different channels via Infobip platform.
+Each user can have `External user ID`, `Emails` and `Phone numbers`. These fields are unique identifiers of a user profile on Infobip platform and provide capability to **personalize** any app installation with a user profile. The platform provides data grouping functions based on these parameters. For example, if two installations of a particular app will try to save the same `External user ID`, then both of them will be collected under a single user. `Phone number`, `Email` and `External user ID` are also widely used when targeting users with messages across different channels via Infobip platform.
 
 Following restrictions apply:
 
-* Phone number: string, https://en.wikipedia.org/wiki/E.164, i.e. `"79210000000"`)
-* Email: string, format described in https://tools.ietf.org/html/rfc2822, i.e. `"user@mail.com"`)
 * External User Id: any string, except any form of "null", "Null", "NULL" etc are not supported and would be considered as JSON ```null```
+* Email: string, format described in https://tools.ietf.org/html/rfc2822, i.e. `"user@mail.com"`)
+* Phone number: string, https://en.wikipedia.org/wiki/E.164, i.e. `"38516419710"`)
 
-```javascript
-var user = {
-    phones: ["79210000000"],
-    emails: ["john.doe@infobip.com"],
-    externalUserId: "ExternalId",
-};
-
-MobileMessaging.saveUser(
-    user,
-    function(user) {
-        // Here you can use updated instance of the user
-    },
-    function(err) {
-        // Error handling
-    }
-);
-```
-
-<details><summary>expand to see Ionic code</summary>
-<p>
-
-```typescript
-var user = {
-  phones: ["79210000000"],
-  emails: ["john.doe@infobip.com"],
-  externalUserId: "ExternalId",
-};
-
-MobileMessaging.saveUser(user).then(
-    function(user) {
-      // Here you can use updated instance of the user
-    },
-    function(err) {
-      // Error handling
-    }
-);
-```
-
-</p>
-</details>
-
-Please note that `saveUser()` may return a `USER_MERGE_INTERRUPTED` error if you have provided an already existing Phone number, Email, or External User Id that are already taken by another existing user profile. In other words, that particular phone/email/externalUserId is a unique identifier of an already existing user, different from the one that this installation is currently personalized with. You can find more details about this, and other possible errors at [Server errors](Server-errors). If you wish to personalize the app installation with another existing user, that is, merge current user with another one, please use our Personalize API:
+It is also possible to set User attributes on personalization using UserAttributes. It will override any existing values, so use carefully.
 
 ```javascript
 var userIdentity = {
-    phones: ["79210000000"],
-    emails: ["john.doe@infobip.com"],
     externalUserId: "ExternalId",
+//    OR
+//    phones: ["38516419710"],
+//    emails: ["john.doe@infobip.com"],
 }
-MobileMessaging.personalize({ userIdentity: userIdentity }, function() {
+
+//replaces existing values set to the person with provided ones
+var userAttributes = {
+  firstName: "John",
+  lastName: "Doe",
+  gender: "Male",
+  birthday: "1968-02-10",
+  tags: ["Promotions", "Transactions"],
+  customAttributes: {
+    favoriteMeal: "pizza",
+    bootSize: 9,
+    installationDate: "2019-01-01",
+    lastVisitDateTime: "2020-12-01T08:50:18Z",
+    isSubscribed: true,
+    height: null,
+    favsList: [{
+      id: "1",
+      price: 99.99,
+      sale: true
+    },
+      {
+        id: "2",
+        price: 149.99,
+        sale: false
+      }]
+  }
+}
+MobileMessaging.personalize({ userIdentity: userIdentity, userAttributes: userAttributes, forceDepersonalize: true/false, }, function() {
     // Success callback
 });
 ```
@@ -272,11 +264,39 @@ MobileMessaging.personalize({ userIdentity: userIdentity }, function() {
 
 ```typescript
 var userIdentity = {
-  phones: ["79210000000"],
-  emails: ["john.doe@infobip.com"],
   externalUserId: "ExternalId",
+//  OR  
+//  phones: ["38516419710"],
+//  emails: ["john.doe@infobip.com"],
 }
-MobileMessaging.personalize({ userIdentity: userIdentity }).then(function() {
+
+//replaces existing values set to the person with provided ones
+var userAttributes = {
+  firstName: "John",
+  lastName: "Doe",
+  gender: "Male",
+  birthday: "1968-02-10",
+  tags: ["Promotions", "Transactions"],
+  customAttributes: {
+    favoriteMeal: "pizza",
+    bootSize: 9,
+    installationDate: "2019-01-01",
+    lastVisitDateTime: "2020-12-01T08:50:18Z",
+    isSubscribed: true,
+    height: null,
+    favsList: [{
+      id: "1",
+      price: 99.99,
+      sale: true
+    },
+      {
+        id: "2",
+        price: 149.99,
+        sale: false
+      }]
+  }
+};
+MobileMessaging.personalize({ userIdentity: userIdentity, userAttributes: userAttributes }).then(function() {
   // Success callback
 });
 ```
@@ -404,6 +424,10 @@ MobileMessaging.saveUser(user).then(function(user) {
 
 </p>
 </details>
+
+Please note that `saveUser()` may return a `USER_MERGE_INTERRUPTED` error if you have provided an already existing Phone number, Email, or External User Id that are already taken by another existing user profile. In other words, that particular phone/email/externalUserId is a unique identifier of an already existing user, different from the one that this installation is currently personalized with. You can find more details about this, and other possible errors at [Server errors](Server-errors). If you wish to personalize the app installation with another existing user, that is, merge current user with another one, please use our Personalize API:
+
+For editing any attributes of the existing user, perform `fetchUser` first to get server data. Setting values to null (and saving user afterwards) will remove them from the user.
 
 ### Custom attributes
 

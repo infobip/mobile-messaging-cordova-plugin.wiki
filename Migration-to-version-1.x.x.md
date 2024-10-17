@@ -63,4 +63,4 @@ Also some methods were removed but new ones introduced instead:
 | `logout` | `depersonalize` |
 
 > ### Notice
-> Functionality of `syncUserData` was decoupled into `personalize` and `saveUser` functions to avoid potential problems with person merging and to clarify the intent of explicitly attaching current device to the person. To learn more, read about [User profile](User-profile)
+> Functionality of `syncUserData` was decoupled into `personalize` and `saveUser` functions to avoid potential problems with person merging and to clarify the intent of explicitly attaching current device to the person. To learn more, read about [Users and installation](Users-and-installations)
