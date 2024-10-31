@@ -9,7 +9,7 @@ It uses references to Example app, to configure it for your credentials use [How
 First you will need to identify the schema for your deep link, usually it is reverse DNS notation:
 `com.infobip.mobilemessaging://deeplink/`. And also define screens that you want to open as part of deep link, in Example app we will open [settings screen](https://github.com/infobip/mobile-messaging-cordova-plugin/blob/master/example/www/js/settings/screen-settings.js) And then it will be possible to send deep link with message and to handle `notificationTapped` event.
 
-To send message with `deeplink` parameter you can use [Portal](https://portal.infobip.com/broadcast/) or [HTTP API](https://dev.infobip.com/#programmable-communications/mobile-app-messaging/send-single-push-notification), ask your account manager in case of further questions. For our example deep link parameter will be following `com.infobip.mobilemessaging://deeplink/SETTINGS_SCREEN`
+To send message with `deeplink` parameter you can use [Portal](https://portal.infobip.com/broadcast/) or [HTTP API](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-single-push-notification), ask your account manager in case of further questions. For our example deep link parameter will be following `com.infobip.mobilemessaging://deeplink/SETTINGS_SCREEN`
 
 # Example of the code implementation
 

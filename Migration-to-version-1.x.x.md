@@ -47,11 +47,11 @@ Instead of `enablePushRegistration`, `disablePushRegistration` and `isPushRegist
 
 In version 1.x.x user data model was changed in the next way:
 
-| User data in 0.x.x | User data model in 1.x.x |
-| --- | --- |
-| `msisdn: string` For example `msisdn: '385989000000'` | `phones: string[]` For example `phones: ['79210000000', '79110000000']` |
-| `email: string` For example `email: 'john.smith@infobip.com'` | `emails: string[]` For example `emails: ['one@email.com', 'two@email.com']` |
-| `gender: 'M' or 'F'` | `gender: 'Male' or 'Female'` |
+| User data in 0.x.x | User data model in 1.x.x                                                                             |
+| --- |------------------------------------------------------------------------------------------------------|
+| `msisdn: string` For example `msisdn: '38516419710'` | `phones: string[]` For example `phones: ['38516419710', '38516419711']`                              |
+| `email: string` For example `email: 'john.smith@infobip.com'` | `emails: string[]` For example `emails: ['one@email.com', 'two@email.com']`                          |
+| `gender: 'M' or 'F'` | `gender: 'Male' or 'Female'`                                                                         |
 | `birthdate: Date` For example `birthdate: Date()` | `birthday: string` where string is in date format `yyyy-MM-dd`. For example `birthday: "1985-01-15"` |
 
 Also some methods were removed but new ones introduced instead:

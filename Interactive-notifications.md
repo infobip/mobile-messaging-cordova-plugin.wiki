@@ -4,7 +4,7 @@ Each category has its own ID and actions with their IDs. `mm_` prefix is reserve
 
 ## Sending interactive notification
 
-Interactive notifications can be tested through our [Single PUSH message](https://dev.infobip.com/docs/send-push-notifications) and [Multiple PUSH messages](https://dev.infobip.com/docs/send-bulk-push-notifications) APIs by using `category` parameter. 
+Interactive notifications can be tested through our [Single PUSH message](https://www.infobip.com/docs/api/channels/mobile-app-messagings) and [Multiple PUSH messages](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-multiple-push-notifications) APIs by using `category` parameter.
 
 ## Mobile Originated (MO) messages
 

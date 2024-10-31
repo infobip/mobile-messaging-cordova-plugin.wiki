@@ -3,7 +3,7 @@ The following example demonstrates how an error code and message attributes may 
 
 ```javascript
 var userData = {
-    phones: ["79210000000"],
+    phones: ["38516419710"],
     emails: ["john.doe@infobip.com"],
     externalUserId: "ExternalId",
 };
@@ -26,7 +26,7 @@ MobileMessaging.saveUser(
 
 ```typescript
 var userData = {
-    phones: ["79210000000"],
+    phones: ["38516419710"],
     emails: ["john.doe@infobip.com"],
     externalUserId: "ExternalId",
 };
