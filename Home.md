@@ -38,6 +38,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [How to open application webView on message tap](How-to-open-application-webView-on-message-tap)
 * [What if my android build fails after adding the SDK](What-if-my-android-build-fails-after-adding-the-SDK)
 * [How do I get Infobip's unique (push registration) ID](How-do-I-get-Infobip's-unique-(push-registration)-ID)
+* [How to display messages when app is running in the foreground?](How-to-display-messages-when-app-is-running-in-the-foreground%3F)
 * [How to archive my app with command line](How-to-archive-my-app-with-command-line)
 * [How do I handle Google services - related errors on Android during initialization](How-do-I-handle-Google-services---related-errors-on-Android-during-initialization)
 * [How to define specific action on notification or in-app primary button tap(open url, deeplink)?](How-to-define-specific-action-on-notification-or-in-app-primary-button-tap(open-url,-deeplink)%3F)
