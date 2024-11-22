@@ -49,3 +49,4 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [How to create .ipa from command line](How-to-create-.ipa-file-from-command-line)
 * [How to fix issue after updating the version of Xcode (Module compiled with Swift x.x.x cannot be imported by the Swift y.y.y)](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/How-to-fix-issue-after-updating-the-version-of-Xcode-(Module-compiled-with-Swift-x.x.x-cannot-be-imported-by-the-Swift-y.y.y))
 * [How can I add privacy manifest file for iOS application](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-can-I-add-privacy-manifest-file)
+* [How to create android notification channel with custom sound?](How-to-create-android-notification-channel-with-custom-sound)
