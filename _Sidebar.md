@@ -18,6 +18,7 @@
 * [Privacy settings](Privacy-settings)
 * [In-app chat](In-app-chat)
 * Migration guides
+  - [Migration guide to version 6.1.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-6.1.x)
   - [Migration guide to version 6.x.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-6.x.x)
   - [Migration guide to version 1.x.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-1.x.x)
   - [Migration guide to version 2.2.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-2.2)
