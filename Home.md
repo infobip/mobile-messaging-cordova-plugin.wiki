@@ -5,6 +5,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 ## Getting started guides
 * [Quick start guide](https://github.com/infobip/mobile-messaging-cordova-plugin#quick-start-guide)
 * Migration guides
+  - [Migration guide to version 6.2.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-6.2.x)
   - [Migration guide to version 6.1.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-6.1.x)
   - [Migration guide to version 6.x.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-6.x.x)
   - [Migration guide to version 4.1.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-4.1.x)
