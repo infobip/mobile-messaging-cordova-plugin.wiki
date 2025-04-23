@@ -1,6 +1,6 @@
-# DEPRECATED
+# DEPRECATED AND NO LONGER SUPPORTED
 
-### Chat part of the library has been deprecated and will not be maintained further. Last library version with chat support is [2.5.1](https://github.com/infobip/mobile-messaging-cordova-plugin/releases/tag/2.5.1).
+### Chat part of the library has been deprecated and will not be maintained nor supported further. Last library version with chat support is [2.5.1](https://github.com/infobip/mobile-messaging-cordova-plugin/releases/tag/2.5.1).
 
 To continue using Infobip's Mobile Messaging solutions with the newest features and bug fixes, you can check out our other SDKs:
 

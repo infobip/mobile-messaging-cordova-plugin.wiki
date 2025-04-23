@@ -14,9 +14,9 @@
   - [Mirror push notifications](Mirror-push-notifications)
 * [Inbox](Inbox)
   - [Inbox authorization](Inbox-authorization)
-* [Geofencing](Geofencing)
+* [~~Geofencing~~ DEPRECATED](Geofencing)
 * [Privacy settings](Privacy-settings)
-* [In-app chat](In-app-chat)
+* [~~In-app chat~~ DEPRECATED](In-app-chat)
 * Migration guides
   - [Migration guide to version 6.2.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-6.2.x)
   - [Migration guide to version 6.1.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-6.1.x)
