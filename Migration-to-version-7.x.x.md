@@ -1,0 +1,3 @@
+### Changes
+From [version 7.0.0](https://github.com/infobip/mobile-messaging-cordova-plugin/releases/tag/7.0.0), Android's target SDK has increased to 35 (Android 15) as of the [official blogpost](https://cordova.apache.org/announcements/2025/03/26/cordova-android-14.0.0.html).
+Since Gradle version had also been increased, required minimum JDK is 17 - check your `CORDOVA_JAVA_HOME` or `JAVA_HOME` variables and update if necessary.
