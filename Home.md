@@ -23,6 +23,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Users and installations](Users-and-installations)
   - [Events](Events)
   - [Personalization implementation for mobile apps with authorization](Personalization-implementation-for-mobile-apps-with-authorization)
+  - [User data authorization](User-data-authorization)
 * Messages and notifications management
   - [Mark messages as seen](Message-seen-status)
   - [Message storage](Message-storage)
@@ -36,6 +37,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Privacy settings](Privacy-settings)
 * [~~In-app chat~~ DEPRECATED](In-app-chat)
 * [Troubleshooting](Troubleshooting)
+* [JSON Web Token (JWT) structure and generation example](JSON-Web-Token-(JWT)-structure-and-generation-example)
 
 ## FAQ
 
