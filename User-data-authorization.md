@@ -34,7 +34,7 @@ MobileMessaging.setUserDataJwt(
 ```
 The JWT should be generated and fetched from your backend. If there is no external user ID, JWT shall not be set or it can be set as `null`, in which case the person is threated as anonymous and API key authorization will be used. 
 >### Notice
->If your application is configured to use JWT for authorization and provided JWT is `null`, then Mobile Messaging personalization method will not >work as in this case it is required to supply external user ID as part of user identity and JWT created with that same external user ID. Other SDK >methods will work as expected, except the external user ID is not allowed to be updated in any other way other than with personalization method.
+>If your application is configured to use JWT for authorization and provided JWT is `null`, then Mobile Messaging personalization method will not work as in this case it is required to supply external user ID as part of user identity and JWT created with that same external user ID. Other SDK methods will work as expected, except the external user ID is not allowed to be updated in any other way other than with personalization method.
 
 Before making the API call, the SDK will validate the provided token for structure and expiration. If the token fails validation, no API call will be 
 made. It is recommended to check for such validation errors in callback functions which you can provide as parameter to Mobile Messaging SDK functions.
@@ -53,7 +53,7 @@ MobileMessaging.saveUser(
         //error callback
         console.log('Error occurred while trying to save user data: ' + error.description);
 
-        if (error.description.includes('The provided JWT is expired.')) {
+        if (error.code === 'JWT_TOKEN_EXPIRED') {
             //fetch new JWT from backend that is not expired and provide it to Mobile Messaging SDK
             let newJwt = fetchJwt();
             MobileMessaging.setUserDataJwt(
