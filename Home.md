@@ -50,7 +50,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [How to define specific action on notification or in-app primary button tap(open url, deeplink)?](How-to-define-specific-action-on-notification-or-in-app-primary-button-tap(open-url,-deeplink)%3F)
 * [How to start Example application](How-to-start-Example-application)
 * [How to use "deeplink" to land user to a particular app page?](How-to-use-%22deeplink%22-to-land-user-to-a-particular-app-page%3F)
-* [How to enable logging on iOS](How-to-enable-logging-on-iOS)
+* [How to enable logging](How-to-enable-logging)
 * [How to use Google Services Gradle plugin](How-to-use-Google-Services-Gradle-plugin)
 * [How to create .ipa from command line](How-to-create-.ipa-file-from-command-line)
 * [How to fix issue after updating the version of Xcode (Module compiled with Swift x.x.x cannot be imported by the Swift y.y.y)](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/How-to-fix-issue-after-updating-the-version-of-Xcode-(Module-compiled-with-Swift-x.x.x-cannot-be-imported-by-the-Swift-y.y.y))

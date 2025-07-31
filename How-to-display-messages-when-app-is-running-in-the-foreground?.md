@@ -26,3 +26,16 @@ In order to display incoming messages (both pushed by APNs and pulled from the s
 ```
 
 For detailed examples of how to implement this CustomMessageHandlingDelegate refer to the [iOS SDK documentation](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-to-display-messages-when-app-is-running-in-the-foreground%3F).
+
+## Android - Using withBannerForegroundNotificationsEnabled
+
+From the plugin version 7.2.1 onwards, a feature to always display Push notifications as Banner was introduced to Android SDK.
+
+```javascript
+MobileMessaging.init({
+    applicationCode: '<YOUR_APP_CODE>',
+    android: {
+        withBannerForegroundNotificationsEnabled: true
+    }
+})
+```
