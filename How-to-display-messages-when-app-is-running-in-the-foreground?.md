@@ -39,3 +39,5 @@ MobileMessaging.init({
     }
 })
 ```
+> ### Notice:
+> Using this parameter together with sending `MODAL` mirror in-app notifications will result in showing both `MODAL` and `BANNER` notifications simultaneously.
