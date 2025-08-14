@@ -2,29 +2,28 @@ Events can be subscribed on using the following code snippet:
 
 ```javascript
 MobileMessaging.register('<event name>',
-     function(eventData) {
-         console.log('Event: ' + eventData);
-     }
+    function (eventData) {
+        console.log('Event: ' + eventData);
+    }
 );
 ```
 
 where `<event name>` is the name of event listed in the table.
 
-| Event name | Event data | Description |
-| --- | --- | --- |
-| `messageReceived` | message object | Occurs when new message arrives, see separate section for all available message fields |
-| `notificationTapped` | message object | Occurs when notification is tapped. |
-| `tokenReceived` | Cloud token | Occurs when an APNs device token is received. Contains device token - a hex-encoded string received from APNS. Returns device token as hex-encoded string.|
-| `registrationUpdated` | Infobip internal ID | Occurs when the registration is updated on backend server. Returns internalId - string for the registered user.|
-| `geofenceEntered` | geo object | Occurs when device enters a geofence area. |
-| `actionTapped` | message, actionId, text | Occurs when user taps on action inside notification or enters text as part of the notification response. |
-| `installationUpdated` | installation | Occurs when save request to the server is successfully sent. |
-| `userUpdated` | user | Occurs when save request to the server is successfully sent. |
-| `personalized` | | Occurs when request for personalization is successfully sent to the server. |
-| `depersonalized` | | Occurs when request for depersonalization is successfully sent to the server. |
-
+| Event name            | Event data              | Description                                                                                                                                                |
+|-----------------------|-------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `messageReceived`     | message object          | Occurs when new message arrives, see separate section for all available message fields                                                                     |
+| `notificationTapped`  | message object          | Occurs when notification is tapped.                                                                                                                        |
+| `tokenReceived`       | Cloud token             | Occurs when an APNs device token is received. Contains device token - a hex-encoded string received from APNS. Returns device token as hex-encoded string. |
+| `registrationUpdated` | Infobip internal ID     | Occurs when the registration is updated on backend server. Returns internalId - string for the registered user.                                            |
+| `actionTapped`        | message, actionId, text | Occurs when user taps on action inside notification or enters text as part of the notification response.                                                   |
+| `installationUpdated` | installation            | Occurs when save request to the server is successfully sent.                                                                                               |
+| `userUpdated`         | user                    | Occurs when save request to the server is successfully sent.                                                                                               |
+| `personalized`        |                         | Occurs when request for personalization is successfully sent to the server.                                                                                |
+| `depersonalized`      |                         | Occurs when request for depersonalization is successfully sent to the server.                                                                              |
 
 Supported `message` object fields are described below:
+
 ```
 message: {
     messageId: <unique message id>,
@@ -41,7 +40,6 @@ message: {
     contentUrl: <media content url if media provided>,
     seen: <true/false, was message seen or not>,
     seenDate: <absolute timestamp in milliseconds that indicates when the message was seen>,
-    geo: <true/false, indicates was message triggered by geo event or not>,
     chat: <true/false, indicates was message triggered by chat or not>,
     browserUrl: <string, url to open in browser>,
     deeplink: <string, deeplink url>,
@@ -51,7 +49,16 @@ message: {
 }
 ```
 
+In this wiki you can also find support for [users and installations](Users-and-installations) objects
+
+> Geofencing part of the library has been deprecated and will not be maintained further. Last library version with geofencing support is [2.5.1](https://github.com/infobip/mobile-messaging-cordova-plugin/releases/tag/2.5.1).
+
+| Event name        | Event data | Description                                |
+|-------------------|------------|--------------------------------------------|
+| `geofenceEntered` | geo object | Occurs when device enters a geofence area. |
+
 Supported `geo` object fields are described below:
+
 ```
 geo: 
     area: {
@@ -65,5 +72,3 @@ geo:
     }
 }
 ```
-
-In this wiki you can also find support for [users and installations](Users-and-installations) objects
