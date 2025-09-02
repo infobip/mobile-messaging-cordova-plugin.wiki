@@ -12,7 +12,7 @@ To continue using Infobip's Mobile Messaging solutions with the newest features 
 
 - [Intro](#intro)
 - [Display In-app chat view](#display-in-app-chat-view)
-- [Customize In-app chat view](#customize-in-app-chat-view)
+- [Customize In-app chat](#customize-in-app-chat)
 - [Handle notification taps](#handle-notification-taps)
 - [Sending attachments](#sending-attachments)
 - [Attachments preview](#attachments-preview)
@@ -57,51 +57,67 @@ MobileMessaging.showChat({
 });
 ```
 
-# Customize In-app chat view
+# Customize In-app chat
+You can define your own custom appearance for chat view by passing json containing predefined fields to `MobileMessaging.setChatCustomization();`. Call this method before loading the chat, once our SDK has been initialised, for the changes to be applied.
+We offer an example on chat customization in the [example application](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/How-to-start-Example-application).
 
-You can define your own custom appearance for chat view. If it's not defined, these settings will be setup from web widget configuration from Infobip Portal.
+## Json object fields
+- Status bar
+    - `chatStatusBarBackgroundColor` (String) -- in hex format, color of the status bar
+    - `chatStatusBarIconsColorMode` (String) -- text one of ['dark','light'] indicating light/dark mode of status bar's icons
+- Toolbar
+    - `chatToolbar` (Object) --  a [Toolbar Json fields](##toolbar-json-fields), used in chat screen
+    - `attachmentPreviewToolbar` (Object) --  a [Toolbar Json fields](##toolbar-json-fields), used in attachment preview screen
+    - `attachmentPreviewToolbarSaveMenuItemIcon` (String) -- save icon resource (path to file) in attachment preview screen
+    - `attachmentPreviewToolbarMenuItemsIconTint` (String) -- in hex format, icons tint in attachment preview screen
+- Network error
+    - `networkErrorText` (String) -- text of network error alert
+    - `networkErrorTextColor` (String) -- in hex format, text color of network error alert
+    - `networkErrorTextAppearance` (String) -- text appearance of network error alert
+    - `networkErrorLabelBackgroundColor` (String) -- in hex format, background of text in network error alert
+- Chat
+    - `chatBackgroundColor` (String) -- in hex format, chat background color
+    - `chatProgressBarColor` (String) -- in hex format, chat's loading progress bar's color
+- Input
+    - `chatInputTextAppearance` (String) -- text appearance in input
+    - `chatInputTextColor` (String) -- in hex format, color text in input
+    - `chatInputBackgroundColor` (String) -- in hex format, input's background color
+    - `chatInputHintText` (String) -- input's hint text (placeholder)
+    - `chatInputHintTextColor` (String) -- in hex format, input hint's color
+    - `chatInputAttachmentIcon` (String) -- attachment's icon resource (path to file) in input
+    - `chatInputAttachmentIconTint` (String) -- in hex format, input attachment's icon color
+    - `chatInputAttachmentBackgroundDrawable` (String) -- resource (path to file), icon which is used as background for attachment button in chat input
+    - `chatInputAttachmentBackgroundColor` (String) -- in hex format, background color of the attachment icon in the input view
+    - `chatInputSendIcon` (String) -- resource (path to file), icon which represent send button in chat input
+    - `chatInputSendIconTint` (String) -- in hex format, tint color of chat input send button
+    - `chatInputSendBackgroundDrawable` (String) -- resource (path to file), icon which is used as background for send button in chat input
+    - `chatInputSendBackgroundColor` (String) -- resource (path to file), icon which is used as background for send button in chat input
+    - `chatInputSeparatorLineColor` (String) -- in hex format, color of a separator between the chat and the chat input
+    - `chatInputSeparatorLineVisible` (Boolean) -- indicating if separator line is visible
+    - `chatInputCursorColor` (String) -- in hex format, color of chat input cursor
 
-## iOS
+## Toolbar Json fields
+- `backgroundColor` (String) -- in hex format, background of toolbar
+- `navigationIcon` (String) -- back icon resource (path to file)
+- `navigationIconTint` (String) -- tint of back icon
+- `titleTextAppearance` (String) -- text appearance of toolbar title
+- `titleTextColor` (String) -- in hex format, color of toolbar title
+- `titleText` (String) -- toolbar title text
+- `titleCentered` (Boolean) -- indicating if toolbar text is centered
+- `subtitleTextAppearance` (String) -- text appearance of toolbar subtitle, android only
+- `subtitleTextColor` (String) -- in hex format, color of subtitle, android only
+- `subtitleText` (String) -- subtitle text, android only
+- `subtitleCentered` (Boolean) -- indicating if subtitle text is centered, android only
 
-* `title` (String) - title for the top bar
-* `sendButtonColor` (String) - in hex format, tint color for Send button
-* `navigationBarItemsColor` (String) - in hex format, tint color of top bar
-* `navigationBarColor` (String) - in hex format, color of top bar
-* `navigationBarTitleColor` (String) - in hex format, color of title of top bar
+Note: Same style can be achieved in a xml format of android styles. Define your own [theme](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#theme).
 
-```
-MobileMessaging.setupiOSChatSettings({
-        title: 'Chat title',
-        sendButtonColor: '#FF0000',
-        navigationBarItemsColor: '#FF0000',
-        navigationBarColor: '#FFFF00',
-        navigationBarTitleColor: '#FF0000',
-})
-```
+## Livechat widget theme
 
-## Android
-You will need to add `IB_AppTheme.Chat` in `config.xml`.
-```
-    <platform name="android">
-    ...
-        <config-file target="res/values/strings.xml" parent="/*">
-            <style name="IB_AppTheme.Chat">
-                <item name="colorPrimary">#099FF0</item>
-                <item name="colorPrimaryDark">#00F0FF</item>
-                <item name="colorControlNormal">#0FFF00</item>
-                <item name="titleTextColor">#FF0000</item>
-            </style>
-        </config-file>
-```
+Livechat widget themes are defined on the [Live chat widget setup page](https://portal.infobip.com/apps/livechat/widgets) on Infobip Portal. You can define multiple custom themes and customize various widget attributes, read [Livechat documentation](https://www.infobip.com/docs/live-chat/widget-customization) to get information about all possible widget customization options.
 
-To customize title add `ib_chat_view_title` to `config.xml`
-```xml
-    <platform name="android">
-    ...
-        <config-file target="res/values/strings.xml" parent="/*">
-            <string name="ib_chat_view_title">My Cordova Chat!</string>
-        </config-file>
-```
+To set Livechat theme in In-app chat you must:
+1. Define the name and values of your theme(s) in a JSON format, under widget section _Theme_ -> _Advanced Customization_, in Infobip Portal.
+2. Once you know the names of your themes, you can use them with `MobileMessaging.setWidgetTheme()` function.
 
 # Handle notification taps
 Mobile Messaging Plugin has `notificationTapped` event, which will be sent when user opens the app by tapping on the notification alert. Note that chat messages may be recognised by `chat` attribute:

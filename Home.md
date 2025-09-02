@@ -35,7 +35,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
   - [Inbox authorization](Inbox-authorization)
 * [~~Geofencing~~ DEPRECATED](Geofencing)
 * [Privacy settings](Privacy-settings)
-* [~~In-app chat~~ DEPRECATED](In-app-chat)
+* [In-app-Chat](In-app-chat)
 * [Troubleshooting](Troubleshooting)
 * [JSON Web Token (JWT) structure and generation example](JSON-Web-Token-(JWT)-structure-and-generation-example)
 
