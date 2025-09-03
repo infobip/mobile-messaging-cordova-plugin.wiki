@@ -14,3 +14,5 @@ MobileMessaging.register("notificationTapped", function (message) {
    "url": "http://infobip.com/"
 }
 ```
+
+> **Security Note**: For enhanced security, you can configure trusted domains to restrict which URLs can be opened in webviews. See [Trusted Domains Security](Trusted-Domains-Security) for more information.

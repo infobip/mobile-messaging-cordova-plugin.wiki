@@ -30,5 +30,6 @@
   - [Migration guide to version 4.1.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-4.1.x)
 * [Troubleshooting](Troubleshooting)
 * [JSON Web Token (JWT) structure and generation example](JSON-Web-Token-(JWT)-structure-and-generation-example)
+* [Trusted Domains Security](Trusted-Domains-Security)
 
 #### [FAQ](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki#faq)

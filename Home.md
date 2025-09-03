@@ -38,6 +38,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [In-app-Chat](In-app-chat)
 * [Troubleshooting](Troubleshooting)
 * [JSON Web Token (JWT) structure and generation example](JSON-Web-Token-(JWT)-structure-and-generation-example)
+* [Trusted Domains Security](Trusted-Domains-Security)
 
 ## FAQ
 
