@@ -9,7 +9,7 @@ Since Cordova version [5.0.0](https://github.com/infobip/mobile-messaging-cordov
 
 ## Fetching Inbox messages
 
-Inbox messages can be fetched _only_ by personalized users (learn more about personalization [here](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Users-and-installations#personalization-external-user-id-emails-and-phone-numbers)). It is important to mention that only personalization by External User Id is supported, however, since this Id can be any meaningful string, you can specify a unique users Phone number or Email as an External User Id but keep in mind that this is the case-sensitive data.
+Inbox messages can be fetched _only_ by personalized users (learn more about personalization [here](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Users-and-installations#personalization-external-user-id-emails-and-phone-numbers)). It is important to mention that only personalization by External User Id is supported, however, since this Id can be any meaningful string, you can specify a unique users Phone number or Email as an External User Id but keep in mind that this is case-sensitive data.
 
 Mobile Messaging Inbox SDK provides API for fetching messages.
 
@@ -34,7 +34,7 @@ For Sandbox App Profiles we also provide API that does not require user to be au
         function(err) {}); //error callback
 ```
 
-This API has no additional requirements authorization and simple to use, but can be used only for testing and demo purposes. In order to enable this API for your App Profile choose the "Application code" radio button in "Inbox authorization type" section on your [App Profile's configuration page](https://portal.infobip.com/apps/mam/profiles).
+This API has no additional authorization and is simple to use, but can be used only for testing and demo purposes. In order to enable this API for your App Profile choose the "Application code" radio button in "Inbox authorization type" section on your [App Profile's configuration page](https://portal.infobip.com/apps/mam/profiles).
 
 ### Structure of response data
 
@@ -43,12 +43,14 @@ As a return for a call to `fetchInboxMessages` or `fetchInboxMessagesWithoutToke
     {
       "messages": "<# list of messages #>",
       "countTotal":1,
-      "countUnread":0
+      "countUnread":0,
+      "countTotalFiltered":1,
+      "countUnreadFiltered":0
   }
 ```
 
-So, as a result, aside of list of messages, you will also receive two additional fields:
-`countTotal` and `countUnread`. 
+In addition to the list of messages, the API response includes four additional fields:
+`countTotal`, `countUnread`, `countTotalFiltered` and `countUnreadFiltered`. 
 
 You can access fields in response as:
 ```javascript
@@ -59,19 +61,21 @@ You can access fields in response as:
         function(data) {
             console.log(data.countTotal);
             console.log(data.countUnread);
+            console.log(data.countTotalFiltered);
+            console.log(data.countUnreadFiltered);
             console.log(data.messages); //list of messages
         },
         function(err) {});  //error callback
 ```
 
 
-### Possible errors responses
+### Possible error responses
 
 You need to be very cautious about the Infobip server response when fetching users messages using JWT token based authorization. 
 
 #### "UNAUTHORIZED"
 
-There are many reasons why you might get "UNAUTHORIZED" error response from Infobip backend. For security reasons, we don't disclose any details about the error, so you need to be even more cautious. One of the most common reasons for that error are:
+There are many reasons why you might get "UNAUTHORIZED" error response from the Infobip backend. For security reasons, we don't disclose any details about the error, so you need to be even more cautious. One of the most common reasons for that error are:
 - Expiration of the JWT token. You always have to use "fresh" token and reissue the new one in case of expiration happened or is about to happen.
 - Invalid JWT token payload (missing mandatory claims or headers, typos).
 - Wrong Application Code that is used to generate the JWT token. It's easy to make mistake when you have multiple App Profiles.
@@ -90,7 +94,7 @@ The following example demonstrates, how you can recognize and handle the "UNAUTH
           if (err === "UNAUTHORIZED") {
             //TODO: I'm pretty sure the JWT token payload is correct here,
             // it's just the token got expired,
-            // I will call my backend to reissue the fresh token for me and try again.")
+            // I will call my backend to reissue the fresh token for me and try again.
           }
         });
 ```
@@ -112,6 +116,7 @@ You can specify the following filtering options to fetch Inbox messages. Expecte
         fromDateTime: "2024-03-11T12:00:00+01:00",
         toDateTime: "2024-03-20T12:00:00+01:00",
         topic: null,
+        topics: null,
         limit: null
     };
     
@@ -130,6 +135,7 @@ You can specify the following filtering options to fetch Inbox messages. Expecte
       fromDateTime: null,
       toDateTime: null,
       topic: "myPromoTopic",
+      topics: null,
       limit: null
     };
 
@@ -141,7 +147,30 @@ You can specify the following filtering options to fetch Inbox messages. Expecte
        function(err) {});  //error callback
 ```
 
-- limiting the maximum number of messages that will be returned by Infobip server. By default or in case of `null`, server returns 20 messages as maximum. This one together with filtering by `toDateTime` is useful when you need to implement pagination that might help reducing mobile data usage and fetch messages by chunks. For example, the following listing shows how to fetch whole inbox by chunks of 10 messages, one by one, from the most recent to the oldest:
+- filtering by multiple topics can be handy if you have a specific UI/UX approach to show messages from multiple topics on the same place. By default, or in case of `null`, filter by topics is not applied.
+
+```javascript
+    const filterOptions = {
+      fromDateTime: null,
+      toDateTime: null,
+      topics: ["myPromoTopic", "myOffersTopic"],
+      topic: null,
+      limit: null
+    };
+
+    MobileMessaging.fetchInboxMessages(
+       "<# token - your JWT in Base64 #>",
+       "<# externalUserId - some user Id #>",
+       filterOptions,
+       function(data) {}, //success callback
+       function(err) {});  //error callback
+```
+
+> Important: When using single topic filtering without specifying a limit, the default limit is 20 messages.
+> When using multiple topics filtering, no default limit is applied unless explicitly specified. 
+> When a limit is specified with multiple topics, it applies to the total number of messages returned, not per topic.
+
+- limiting the maximum number of messages that will be returned by the Infobip server. By default, or in case of `null`, server returns 20 messages as maximum. This one together with filtering by `toDateTime` is useful when you need to implement pagination that might help reducing mobile data usage and fetch messages by chunks. For example, the following listing shows how to fetch whole inbox by chunks of 10 messages, one by one, from the most recent to the oldest:
     
 ```javascript
     const inboxMessages = [];
@@ -149,6 +178,7 @@ You can specify the following filtering options to fetch Inbox messages. Expecte
     const chunkMessagesFilter = {
       fromDateTime: null,
       toDateTime: toDateTime,
+      topics: null,
       topic: null,
       limit: 10
     };
