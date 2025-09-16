@@ -17,7 +17,7 @@
   - [Inbox authorization](Inbox-authorization)
 * [~~Geofencing~~ DEPRECATED](Geofencing)
 * [Privacy settings](Privacy-settings)
-* [~~In-app chat~~ DEPRECATED](In-app-chat)
+* [In-app chat](In-app-chat)
 * Migration guides
   - [Migration guide to version 7.x.x](Migration-to-version-7.x.x)
   - [Migration guide to version 6.2.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-6.2.x)

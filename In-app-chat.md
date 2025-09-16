@@ -11,7 +11,7 @@ To continue using Infobip's Mobile Messaging solutions with the newest features 
 ---
 
 - [Intro](#intro)
-- [Display In-app chat view](#display-in-app-chat-view)
+- [Display In-app chat screen](#display-in-app-chat-screen)
 - [Customize In-app chat](#customize-in-app-chat)
 - [Handle notification taps](#handle-notification-taps)
 - [Sending attachments](#sending-attachments)
@@ -21,6 +21,7 @@ To continue using Infobip's Mobile Messaging solutions with the newest features 
 - [Changing localization](#changing-localization)
 - [Sending Contextual Data](#sending-contextual-data)
 - [Authenticated chat](#authenticated-chat)
+- [Handle chat errors](#handle-chat-errors)
 
 # Intro
 To setup In-app chat for Mobile Messaging plugin, put `inAppChatEnabled: true` in configuration:
@@ -32,7 +33,7 @@ MobileMessaging.init({
 });
 ```
 
-# Display In-app chat view
+# Display In-app chat screen
 Call `showChat` method. 
 By default in-app chat screen will be displayed with toolbar and back button at the left corner for closing the screen.
 
@@ -129,6 +130,7 @@ MobileMessaging.register("notificationTapped", function(message) {
   }
 });
 ```
+
 # Sending attachments
 
 For sending attachments you will need to add additional permissions
@@ -252,3 +254,24 @@ MobileMessaging.showChat();
 ```
 
 Note: the `jwtProvider` callback argument may be invoked multiple times during the widget's lifecycle due to events such as screen orientation changes or network reconnections. **It is essential to supply a fresh, new, valid JWT on each invocation.**
+
+# Handle chat errors
+
+You can handle chat-related errors by setting exception handler before [showing the chat screen](#display-in-app-chat-screen).
+
+**Typical use cases:**
+- **User Notifications:** Show friendly error messages if chat fails to load or send.
+- **Error Logging:** Report errors to remote logging services for monitoring.
+- **Fallback Actions:** Redirect users to alternative support channels if chat is unavailable.
+
+```javascript
+MobileMessaging.setChatExceptionHandler(
+    function (exception) {
+        utils.log('Cordova app: Chat exception received: ' + JSON.stringify(exception));
+    },
+    function (error) {
+        utils.log('Cordova app: Error setting chat exception handler: ' + error);
+    }
+);
+MobileMessaging.showChat();
+```
