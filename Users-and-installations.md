@@ -53,7 +53,7 @@ MobileMessaging.fetchInstallation().then(function(installation) {
 Moreover all current users' installations are available under user profile:
 
 ```javascript
-var user = ...;
+var user = MobileMessaging.getUser();
 
 var installations = user.installations;
 ```
@@ -93,7 +93,7 @@ MobileMessaging.getInstallation().then(function(installation) {
 ### Setting installation as primary
 On the Infobip account, a single user profile can have one or more mobile devices with the application installed. You might want to mark one of these devices as the primary device and send push messages only to this device (e.g. receive bank authorization codes only on one device). To achieve this and similar use-cases, you can utilize the APIs provided by the Mobile Messaging SDK.
 
-For this feature to work, the API request for sending the push notification must include a special parameter `targetOnlyPrimaryDevices` set to `true`. Parameters for sending a single push notification can be checked in the [Infobip API Docs](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-single-push-notification). With this parameter, push notifications will not be sent to any installations that are not marked as **primary**. This means that for this feature to work, **both** the mobile implementation and the API request parameter must be used in conjunction.
+For this feature to work, the API request for sending the push notification must include a special parameter `targetOnlyPrimaryDevices` set to `true`. Parameters for sending a single push notification can be checked in the [Infobip API Docs](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-push/send-push-notifications). With this parameter, push notifications will not be sent to any installations that are not marked as **primary**. This means that for this feature to work, **both** the mobile implementation and the API request parameter must be used in conjunction.
 
 By default, all installations are marked as non-primary. Note that the primary setting is being reset for installation after depersonalization.
 
@@ -179,7 +179,7 @@ These custom attributes can be seen under push destination on portal:
 
 ## User
 
-You can provide additional user's data to the server, so that you will be able to send personalised targeted messages to exact user and have other nice features. Library supports a set of predefined attributes as well as custom ones.
+You can provide additional user's data to the server, so that you will be able to send personalized targeted messages to exact user and have other nice features. Library supports a set of predefined attributes as well as custom ones.
 
 You can always get current user data from server via the SDK API. The request produce an HTTP call, so make sure to handle failures if any.
 ```javascript
@@ -395,15 +395,14 @@ MobileMessaging.personalize({ userIdentity: userIdentity, forceDepersonalize: tr
 
 ### Standard attributes
 
-You can set different standard attributes of a user, such as `First name`, `Last name`, `Birthday` etc.:
+You can set different standard attributes of a user, such as `First name`, `Last name`, `Birthday` etc. For editing any attributes of the existing user, perform `fetchUser` first to get server data. Setting values to null (and saving user afterwards) will remove them from the user.
 
 ```javascript
-var user = {
-    firstName: "John",
-    lastName: "Doe",
-    gender: "Male",
-    birthday: "1968-02-10",
-};
+var user = MobileMessaging.getUser();
+user.firstName = "John"
+user.lastName = "Doe"
+user.gender = "Male"
+user.birthday = "1968-02-10"
 MobileMessaging.saveUser(user, function(user) {
     // Here you can use updated user instance
 });
@@ -413,12 +412,11 @@ MobileMessaging.saveUser(user, function(user) {
 <p>
 
 ```typescript
-var user = {
-  firstName: "John",
-  lastName: "Doe",
-  gender: "Male",
-  birthday: "1968-02-10",
-};
+var user = MobileMessaging.getUser();
+user.firstName = "John"
+user.lastName = "Doe"
+user.gender = "Male"
+user.birthday = "1968-02-10"
 MobileMessaging.saveUser(user).then(function(user) {
   // Here you can use updated user instance
 });
@@ -429,7 +427,6 @@ MobileMessaging.saveUser(user).then(function(user) {
 
 Please note that `saveUser()` may return a `USER_MERGE_INTERRUPTED` error if you have provided an already existing Phone number, Email, or External User Id that are already taken by another existing user profile. In other words, that particular phone/email/externalUserId is a unique identifier of an already existing user, different from the one that this installation is currently personalized with. You can find more details about this, and other possible errors at [Server errors](Server-errors). If you wish to personalize the app installation with another existing user, that is, merge current user with another one, please use our Personalize API:
 
-For editing any attributes of the existing user, perform `fetchUser` first to get server data. Setting values to null (and saving user afterwards) will remove them from the user.
 
 ### Custom attributes
 
@@ -438,8 +435,8 @@ Apart from a list of standard attributes, each `User` can have a set of custom o
 Difference between `date` and `datetime` types is that usage of `date` doesn't sync time to the server (e.g. "2020-11-30"), but with `datetime` we provide timestamp as well that can be visible on web. 
 
 ```javascript
-var user = {
-    customAttributes: {
+var user = MobileMessaging.getUser();
+user.customAttributes = {
         favoriteMeal: "pizza",
         bootSize: 9,
         installationDate: "2019-01-01",
@@ -456,7 +453,6 @@ var user = {
             price: 149.99,
             sale: false
         }]
-    }
 };
 
 MobileMessaging.saveUser(user, function(user) {
@@ -468,7 +464,8 @@ MobileMessaging.saveUser(user, function(user) {
 <p>
 
 ```typescript
-var user = {
+var user = MobileMessaging.getUser();
+user.customAttributes = {
   customAttributes: {
     favoriteMeal: "pizza",
     bootSize: 9,
@@ -513,9 +510,8 @@ Mobile implementation specifics:
 You can add or remove `Tags` from users based on their preferences or interests. Using `Tags` you can easily segment users which are interested in any specific topic and send messages only to such users.
 
 ```javascript
-var user = {
-    tags: ["Promotions", "Transactions"]
-};
+var user = MobileMessaging.getUser();
+user.tags.push("another tag");
 MobileMessaging.saveUser(user, function(user) {
     // Here you can use updated user instance
 });
@@ -525,9 +521,8 @@ MobileMessaging.saveUser(user, function(user) {
 <p>
 
 ```typescript
-var user = {
-  tags: ["Promotions", "Transactions"]
-};
+var user = MobileMessaging.getUser()
+user.tags.push("another tag")
 MobileMessaging.saveUser(user).then(function(user) {
   // Here you can use updated user instance
 });

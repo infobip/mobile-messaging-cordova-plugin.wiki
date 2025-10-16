@@ -215,7 +215,7 @@ There are two ways you can ensure that required Podfile modifications remain eve
 
 ## Sending content
 
-In order to receive media content through Push messages, you need to create a new campaign on Customer portal or [send a message](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-single-push-notification) through Push HTTP API
+In order to receive media content through Push messages, you need to create a new campaign on Customer portal or [send a message](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-push/send-push-notifications) through Push HTTP API
 with `contentUrl` parameter.
 
 <table class="rich_notif">
