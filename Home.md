@@ -59,3 +59,4 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [How can I add privacy manifest file for iOS application](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-can-I-add-privacy-manifest-file)
 * [How to create android notification channel with custom sound?](How-to-create-android-notification-channel-with-custom-sound)
 * [How-to-integrate-the-Infobip-Mobile-Messaging-SDK-with-another-push-notifications-provider](How-to-integrate-the-Infobip-Mobile-Messaging-SDK-with-another-push-notifications-provider)
+* [Which dependencies does Cordova plugin use?](Which-dependencies-does-Cordova-plugin-use)
