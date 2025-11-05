@@ -128,14 +128,14 @@ You can specify the following filtering options to fetch Inbox messages. Expecte
         function(err) {});  //error callback
 ```
 
-- filtering by a specific topic can be handy if you have a specific UI/UX approach to separate messages by different topics. By default or in case of `null`, filter by topic is not applied.
+- filtering by a specific topic can be handy if you have a specific UI/UX approach to separate messages by different topics. By default or in case of `null`, filter by topic is not applied. **Important:** `topic` and `topics` are mutually exclusive - if `topic` is provided, `topics` must be null, and vice versa.
 
 ```javascript
     const filterOptions = {
       fromDateTime: null,
       toDateTime: null,
       topic: "myPromoTopic",
-      topics: null,
+      topics: null,  // Must be null when using 'topic'
       limit: null
     };
 
@@ -147,14 +147,14 @@ You can specify the following filtering options to fetch Inbox messages. Expecte
        function(err) {});  //error callback
 ```
 
-- filtering by multiple topics can be handy if you have a specific UI/UX approach to show messages from multiple topics on the same place. By default, or in case of `null`, filter by topics is not applied.
+- filtering by multiple topics can be handy if you have a specific UI/UX approach to show messages from multiple topics on the same place. By default, or in case of `null`, filter by topics is not applied. **Important:** `topic` and `topics` are mutually exclusive - if `topics` is provided, `topic` must be null, and vice versa.
 
 ```javascript
     const filterOptions = {
       fromDateTime: null,
       toDateTime: null,
+      topic: null,  // Must be null when using 'topics'
       topics: ["myPromoTopic", "myOffersTopic"],
-      topic: null,
       limit: null
     };
 

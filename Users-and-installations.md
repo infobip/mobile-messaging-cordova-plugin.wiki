@@ -11,6 +11,7 @@
     + [External User ID](#external-user-id)
     + [Depersonalization](#depersonalization)
     + [Personalize with force depersonalization](#personalize-with-force-depersonalization)
+    + [Personalize but keep profile as Lead](#personalize-but-keep-profile-as-lead)
   * [Standard attributes](#standard-attributes)
   * [Custom attributes](#custom-attributes-1)
   * [Tags](#tags)
@@ -256,7 +257,12 @@ var userAttributes = {
       }]
   }
 }
-MobileMessaging.personalize({ userIdentity: userIdentity, userAttributes: userAttributes, forceDepersonalize: true/false, }, function() {
+MobileMessaging.personalize({
+    userIdentity: userIdentity,
+    userAttributes: userAttributes,
+    forceDepersonalize: true/false,
+    keepAsLead: true/false 
+}, function() {
     // Success callback
 });
 ```
@@ -392,6 +398,39 @@ MobileMessaging.personalize({ userIdentity: userIdentity, forceDepersonalize: tr
 
 </p>
 </details>
+
+#### Personalize but keep profile as Lead
+
+If you want to do a personalization without promoting profile to Customer you can set keepAsLead parameter to true.
+
+```javascript
+var userIdentity = {
+    phones: ["38516419710"],
+    emails: ["john.doe@infobip.com"],
+    externalUserId: "ExternalId",
+};
+MobileMessaging.personalize({ userIdentity: userIdentity, keepAsLead: true }, function() {
+    // Success callback
+});
+```
+
+<details><summary>expand to see Ionic code</summary>
+<p>
+
+```typescript
+var userIdentity = {
+  phones: ["38516419710"],
+  emails: ["john.doe@infobip.com"],
+  externalUserId: "ExternalId",
+};
+MobileMessaging.personalize({ userIdentity: userIdentity, keepAsLead: true }).then(function() {
+  // Success callback
+});
+```
+
+</p>
+</details>
+
 
 ### Standard attributes
 

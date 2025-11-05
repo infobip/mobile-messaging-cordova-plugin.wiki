@@ -22,7 +22,7 @@ The Event needs to be first defined on the [Portal](https://portal.infobip.com/p
 <center><img src="images/EventDefinitionPage.png" alt="Event Definition page on Portal"/></center>
 
 ### Submit event
-According to this event definition, the resulting event can be initialized within your app as follows:
+According to this event definition, the resulting event can be initialized within your app as follows. Event properties support multiple data types: String, Number, Date (in ISO8601 UTC format), Boolean, and List (array of objects with key-value pairs):
 ```javascript
 let event = {
   "definitionId": "EventExample",
@@ -30,7 +30,11 @@ let event = {
     "stringAttribute": "string",
     "numberAttribute": 1,
     "dateAttribute": "2020-02-26T09:41:57Z",
-    "booleanAttribute": true
+    "booleanAttribute": true,
+    "listAttribute": [
+      {"key1": "stringValue", "key2": 456},
+      {"key1": "anotherString", "key2": true}
+    ] // List is an array of objects where each object contains key-value pairs. Values can be String, Number, Date (in ISO8601 UTC format), or Boolean
   }
 }
 ```
