@@ -34,7 +34,7 @@ MobileMessaging.init({
 ```
 
 # Display In-app chat screen
-Call `showChat` method. 
+Call `showChat` method.
 By default in-app chat screen will be displayed with toolbar and back button at the left corner for closing the screen.
 
 ```
@@ -96,6 +96,9 @@ We offer an example on chat customization in the [example application](https://g
     - `chatInputSeparatorLineColor` (String) -- in hex format, color of a separator between the chat and the chat input
     - `chatInputSeparatorLineVisible` (Boolean) -- indicating if separator line is visible
     - `chatInputCursorColor` (String) -- in hex format, color of chat input cursor
+    - `chatInputCharCounterTextAppearance` (String) -- text appearance for char counter (Android only)
+    - `chatInputCharCounterDefaultColor` (String) -- in hex format, color for char counter when count is in limit
+    - `chatInputCharCounterAlertColor` (String) -- in hex format, color for char counter when count is out of limit
 
 ## Toolbar Json fields
 - `backgroundColor` (String) -- in hex format, background of toolbar
@@ -197,13 +200,13 @@ MobileMessaging.setLanguage('es', function (error) {
 ```
 
 # Sending Contextual Data
-It is possible to send contextual data / metadata to Infobip’s Conversations via mobile messaging SDK's chat. Data can be sent anytime, several times, with only one restriction: the chat must be 
-already loaded and presented, and the communication should have started (meaning, there are messages visible and not the initial “Start the chat” button). Sent data will be automatically linked to 
+It is possible to send contextual data / metadata to Infobip’s Conversations via mobile messaging SDK's chat. Data can be sent anytime, several times, with only one restriction: the chat must be
+already loaded and presented, and the communication should have started (meaning, there are messages visible and not the initial “Start the chat” button). Sent data will be automatically linked to
 the conversationId and accountId internally.
 
 There are tree parameters:
 1. The mandatory data, sent as string, in the format of Javascript objects and values (for guidance, it must be accepted by JSON.stringify())
-2. And optionally, an "all multithread strategy" that can be left empty, and will use `false` (ACTIVE) as default. Possible values are: metadata sent to "ACTIVE" conversation for the widget (with 
+2. And optionally, an "all multithread strategy" that can be left empty, and will use `false` (ACTIVE) as default. Possible values are: metadata sent to "ACTIVE" conversation for the widget (with
    `false`), or to "ALL" non closed conversations for the widget (with `true`).
 3. Error callback.
 
