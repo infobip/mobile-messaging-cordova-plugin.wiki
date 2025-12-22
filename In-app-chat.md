@@ -19,6 +19,7 @@ To continue using Infobip's Mobile Messaging solutions with the newest features 
 - [Supported attachment types](#supported-attachment-types)
 - [Unread chat push messages counter](#unread-chat-push-messages-counter)
 - [Changing localization](#changing-localization)
+- [In-app chat events](#in-app-chat-events)
 - [Sending Contextual Data](#sending-contextual-data)
 - [Authenticated chat](#authenticated-chat)
 - [Handle chat errors](#handle-chat-errors)
@@ -57,6 +58,23 @@ MobileMessaging.showChat({
     }
 });
 ```
+
+## Check chat availability before displaying
+
+Before displaying the chat, you may want to verify that the chat is ready to be shown (otherwise blank page is shown). In-app chat is considered ready when the widget configuration has been synced and Infobip's unique push registration ID has been issued. Use the `isChatAvailable()` method to check availability:
+
+```javascript
+MobileMessaging.isChatAvailable(function(isAvailable) {
+  if (isAvailable) {
+    MobileMessaging.showChat(null);
+  } else {
+    // Handle unavailable chat - show message to user or retry later
+    console.log('Chat is not available yet');
+  }
+});
+```
+
+You can also monitor chat availability changes in real-time by subscribing to the `inAppChat.availabilityUpdated` event. See [In-app chat events](#in-app-chat-events) for more details on event registration.
 
 # Customize In-app chat
 You can define your own custom appearance for chat view by passing json containing predefined fields to `MobileMessaging.setChatCustomization();`. Call this method before loading the chat, once our SDK has been initialised, for the changes to be applied.
@@ -188,7 +206,22 @@ MobileMessaging SDK automatically resets the counter to 0 whenever user opens th
 MobileMessaging.resetMessageCounter();
 ```
 
-You can register to event `inAppChat.unreadMessageCounterUpdated`, in order to get updates of the counter in runtime.
+# In-app chat events
+
+In-app chat library supports all [core SDK library events](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Library-events) plus following chat specific events:
+
+| Event                                     | Parameters | Description |
+|-------------------------------------------| --- | --- |
+| `inAppChat.unreadMessageCounterUpdated`   | Unread messages count | Triggered when number of unread messages is changed. |
+| `inAppChat.availabilityUpdated`           | Boolean telling if chat is available | Triggered when chat availability is updated.|
+
+Library events can be subscribed on using the following code snippet:
+
+```javascript
+MobileMessaging.register("inAppChat.availabilityUpdated", function(isAvailable) {
+  console.log('Chat availability changed: ' + isAvailable);
+});
+```
 
 # Changing localization
 The predefined messages prompted within the In-app chat (such as status updates, button titles, input field prompt) by default are localized using system locale setting, but can be easily changed providing your locale string with the following formats: "es_ES", "es-ES", "es".
