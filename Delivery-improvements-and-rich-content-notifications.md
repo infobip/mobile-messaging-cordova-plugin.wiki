@@ -34,7 +34,6 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
    ...
        <plugin name="com-infobip-plugins-mobilemessaging" spec="<current plugin version>">
    
-           <variable name="IOS_EXTENSION_APP_CODE" value="{YOUR APPLICATION CODE FROM INFOBIP PORTAL}" />
            <variable name="IOS_EXTENSION_APP_GROUP" value="{APP GROUP ID FROM APPLE PORTAL}" />
    
        </plugin>
@@ -188,19 +187,23 @@ There are two ways you can ensure that required Podfile modifications remain eve
 ### Requirements
 * Ruby 2.3.8 or higher to run "mmine" command.
 
-1. From the root of your iOS project install and run our special Ruby Gem called "mmine", passing appropriate parameters:
+1. From the root of your iOS project install and run our special Ruby Gem called [mmine](https://rubygems.org/gems/mmine/versions/1.0.0), 
+passing appropriate parameters:
 
     ```bash
     $ sudo gem install mmine
     $ mmine integrate \
-    --application-code <your Push Application Code from Infobip portal> \
     --project <absolute path to your Xcode project (.xcodeproj file)> \
     --app-group <your App Group Id> \
     --target <name of your projects main target> \
     --static-linkage \
     --Cordova
     ```
-   This tool will automatically integrate Mobile Messaging Notification Service Extension into your Xcode project. Your Application Code will be automatically injected into `NotificationService.swift` source file as a hardcoded string parameter for `MobileMessagingNotificationServiceExtension.startWithApplicationCode(_)` method call.
+   This tool will automatically integrate Mobile Messaging Notification Service Extension into your Xcode project.
+
+> ### Notice 
+> Starting from version 1.0.0 of [mmine](https://rubygems.org/gems/mmine/versions/1.0.0) tool, you no longer need to pass Application Code
+> as a parameter to `mmine integrate` command.
 
 2. Please continue to follow instructions from [previous section](#podfile-modifications).
 
