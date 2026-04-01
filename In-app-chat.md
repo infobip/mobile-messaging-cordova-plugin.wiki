@@ -254,7 +254,7 @@ MobileMessaging.setLanguage('es', function (error) {
 ```
 
 # Sending Contextual Data
-It is possible to send contextual data / metadata to Infobip’s Conversations via mobile messaging SDK's chat. Data can be sent anytime, several times, with only one restriction: the chat must be
+It is possible to send contextual data / metadata to Infobip’s Inbox (formerly Conversations) via mobile messaging SDK's chat. Data can be sent anytime, several times, with only one restriction: the chat must be
 already loaded and presented, and the communication should have started (meaning, there are messages visible and not the initial “Start the chat” button). Sent data will be automatically linked to
 the conversationId and accountId internally.
 
