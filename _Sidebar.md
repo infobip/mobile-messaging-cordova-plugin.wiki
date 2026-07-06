@@ -19,6 +19,7 @@
 * [Privacy settings](Privacy-settings)
 * [In-app chat](In-app-chat)
 * Migration guides
+  - [Migration guide to version 8.5.x](Migration-to-version-8.5.x)
   - [Migration guide to version 8.3.x](Migration-to-version-8.3.x)
   - [Migration guide to version 8.1.x](Migration-to-version-8.1.x)
   - [Migration guide to version 7.9.x](Migration-to-version-7.9.x)
@@ -31,6 +32,7 @@
   - [Migration guide to version 3.x.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-3.x.x)
   - [Migration guide to version 4.x.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-4.x.x)
   - [Migration guide to version 4.1.x](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Migration-to-version-4.1.x)
+* [Swift Package Manager integration](Swift-Package-Manager-integration)
 * [Troubleshooting](Troubleshooting)
 * [JSON Web Token (JWT) structure and generation example](JSON-Web-Token-(JWT)-structure-and-generation-example)
 * [Trusted Domains Security](Trusted-Domains-Security)
