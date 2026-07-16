@@ -82,75 +82,77 @@ We offer an example on chat customization in the [example application](https://g
 
 ## Json object fields
 - Status bar
-    - `chatStatusBarBackgroundColor` (String) -- in hex format, color of the status bar
-    - `chatStatusBarIconsColorMode` (String) -- text one of ['dark','light'] indicating light/dark mode of status bar's icons
+    - `chatStatusBarBackgroundColor` (String) -- in hex format, status bar background color, Android only
+    - `chatStatusBarIconsColorMode` (String) -- one of `dark` or `light`, status bar icon color mode
 - Toolbar
-    - `chatToolbar` (Object) --  a [Toolbar Json fields](##toolbar-json-fields), used in chat screen
-    - `attachmentPreviewToolbar` (Object) --  a [Toolbar Json fields](##toolbar-json-fields), used in attachment preview screen
-    - `attachmentPreviewToolbarSaveMenuItemIcon` (String) -- save icon resource (path to file) in attachment preview screen
-    - `attachmentPreviewToolbarMenuItemsIconTint` (String) -- in hex format, icons tint in attachment preview screen
-- Network Connection Error (displayed as snackbar when internet connection is lost)
-    - `networkErrorText` (String) -- text of network connection error alert
-    - `networkErrorTextColor` (String) -- in hex format, text color of network connection error alert
-    - `networkErrorTextAppearance` (String) -- text appearance of network connection error alert
-    - `networkErrorLabelBackgroundColor` (String) -- in hex format, background of text in network connection error alert
-    - `networkErrorIcon` (String) -- Android only. icon resource (path to file) displayed in network connection error snackbar
-    - `networkErrorIconTint` (String) -- Android only. in hex format, tint color of network connection error icon
+    - `chatToolbar` (Object) -- a [Toolbar Json fields](##toolbar-json-fields), used in the chat screen
+    - `attachmentPreviewToolbar` (Object) -- a [Toolbar Json fields](##toolbar-json-fields), used in the attachment preview screen
+    - `attachmentPreviewToolbarSaveMenuItemIcon` (String) -- icon resource (path to file) for the Save menu item in the attachment preview toolbar, Android only
+    - `attachmentPreviewToolbarMenuItemsIconTint` (String) -- in hex format, tint color of attachment preview toolbar menu item icons
+- Network Connection Error (displayed as a snackbar when the internet connection is lost)
+    - `networkErrorText` (String) -- network connection error text
+    - `networkErrorTextColor` (String) -- in hex format, network connection error text color
+    - `networkErrorTextAppearance` (String) -- text appearance for network connection error text, Android only
+    - `networkErrorLabelBackgroundColor` (String) -- in hex format, network connection error background color
+    - `networkErrorIcon` (String) -- Android only. Icon resource (path to file) for the network connection error
+    - `networkErrorIconTint` (String) -- Android only. In hex format, tint color of the network connection error icon
 - Chat Error Banner (displayed for chat operation errors like message send failures)
-    - `chatBannerErrorTextColor` (String) -- in hex format, text color for chat error banner
-    - `chatBannerErrorTextAppearance` (String) -- text appearance for chat error banner
-    - `chatBannerErrorBackgroundColor` (String) -- in hex format, background color for chat error banner
-    - `chatBannerErrorIcon` (String) -- Android only. icon resource (path to file) for chat error banner
-    - `chatBannerErrorIconTint` (String) -- Android only. in hex format, icon tint color for chat error banner
+    - `chatBannerErrorTextColor` (String) -- in hex format, chat error banner text color
+    - `chatBannerErrorTextAppearance` (String) -- text appearance for chat error banner text, Android only
+    - `chatBannerErrorBackgroundColor` (String) -- in hex format, chat error banner background color
+    - `chatBannerErrorIcon` (String) -- Android only. Icon resource (path to file) for the chat error banner
+    - `chatBannerErrorIconTint` (String) -- Android only. In hex format, tint color of the chat error banner icon
 - Full Screen Error (displayed when chat fails to load completely)
-    - `chatFullScreenErrorTitleText` (String) -- main error title text
-    - `chatFullScreenErrorTitleTextColor` (String) -- in hex format, error title text color
-    - `chatFullScreenErrorTitleTextAppearance` (String) -- text appearance for error title
-    - `chatFullScreenErrorDescriptionText` (String) -- error description text
-    - `chatFullScreenErrorDescriptionTextColor` (String) -- in hex format, error description text color
-    - `chatFullScreenErrorDescriptionTextAppearance` (String) -- text appearance for error description
-    - `chatFullScreenErrorBackgroundColor` (String) -- in hex format, error screen background color
-    - `chatFullScreenErrorIcon` (String) -- icon resource (path to file) displayed on error screen
-    - `chatFullScreenErrorIconTint` (String) -- in hex format, tint color of error icon
-    - `chatFullScreenErrorRefreshButtonText` (String) -- text for the retry/refresh button
-    - `chatFullScreenErrorRefreshButtonTextColor` (String) -- in hex format, refresh button text color
-    - `chatFullScreenErrorRefreshButtonVisible` (Boolean) -- indicating if refresh button is visible
+    - `chatFullScreenErrorTitleText` (String) -- full screen error title text
+    - `chatFullScreenErrorTitleTextColor` (String) -- in hex format, full screen error title text color
+    - `chatFullScreenErrorTitleTextAppearance` (String) -- text appearance for full screen error title text, Android only
+    - `chatFullScreenErrorDescriptionText` (String) -- full screen error description text
+    - `chatFullScreenErrorDescriptionTextColor` (String) -- in hex format, full screen error description text color
+    - `chatFullScreenErrorDescriptionTextAppearance` (String) -- text appearance for full screen error description text
+    - `chatFullScreenErrorBackgroundColor` (String) -- in hex format, full screen error background color
+    - `chatFullScreenErrorIcon` (String) -- icon resource (path to file) for the full screen error
+    - `chatFullScreenErrorIconTint` (String) -- in hex format, tint color of the full screen error icon
+    - `chatFullScreenErrorRefreshButtonText` (String) -- full screen error refresh button text
+    - `chatFullScreenErrorRefreshButtonTextColor` (String) -- in hex format, full screen error refresh button text color
+    - `chatFullScreenErrorRefreshButtonVisible` (Boolean) -- whether the full screen error refresh button is visible
 - Chat
     - `chatBackgroundColor` (String) -- in hex format, chat background color
-    - `chatProgressBarColor` (String) -- in hex format, chat's loading progress bar's color
+    - `chatProgressBarColor` (String) -- in hex format, chat loading progress bar color
 - Input
-    - `chatInputTextAppearance` (String) -- text appearance in input
-    - `chatInputTextColor` (String) -- in hex format, color text in input
-    - `chatInputBackgroundColor` (String) -- in hex format, input's background color
-    - `chatInputHintText` (String) -- input's hint text (placeholder)
-    - `chatInputHintTextColor` (String) -- in hex format, input hint's color
-    - `chatInputAttachmentIcon` (String) -- attachment's icon resource (path to file) in input
-    - `chatInputAttachmentIconTint` (String) -- in hex format, input attachment's icon color
-    - `chatInputAttachmentBackgroundDrawable` (String) -- resource (path to file), icon which is used as background for attachment button in chat input
-    - `chatInputAttachmentBackgroundColor` (String) -- in hex format, background color of the attachment icon in the input view
-    - `chatInputSendIcon` (String) -- resource (path to file), icon which represent send button in chat input
-    - `chatInputSendIconTint` (String) -- in hex format, tint color of chat input send button
-    - `chatInputSendBackgroundDrawable` (String) -- resource (path to file), icon which is used as background for send button in chat input
-    - `chatInputSendBackgroundColor` (String) -- resource (path to file), icon which is used as background for send button in chat input
-    - `chatInputSeparatorLineColor` (String) -- in hex format, color of a separator between the chat and the chat input
-    - `chatInputSeparatorLineVisible` (Boolean) -- indicating if separator line is visible
-    - `chatInputCursorColor` (String) -- in hex format, color of chat input cursor
-    - `chatInputCharCounterTextAppearance` (String) -- text appearance for char counter (Android only)
-    - `chatInputCharCounterDefaultColor` (String) -- in hex format, color for char counter when count is in limit
-    - `chatInputCharCounterAlertColor` (String) -- in hex format, color for char counter when count is out of limit
+    - `chatInputTextAppearance` (String) -- text appearance for chat input text, Android only
+    - `chatInputTextColor` (String) -- in hex format, chat input text color
+    - `chatInputBackgroundColor` (String) -- in hex format, chat input background color
+    - `chatInputHintText` (String) -- chat input hint text (placeholder)
+    - `chatInputHintTextColor` (String) -- in hex format, chat input hint text color
+    - `chatInputAttachmentIcon` (String) -- icon resource (path to file) for the chat input attachment button
+    - `chatInputAttachmentIconTint` (String) -- in hex format, tint color of the chat input attachment button icon
+    - `chatInputAttachmentDisabledIconTint` -- in hex format, tint color of the disabled chat input attachment button icon
+    - `chatInputAttachmentBackgroundDrawable` (String) -- drawable resource (path to file) for the chat input attachment button background
+    - `chatInputAttachmentBackgroundColor` (String) -- in hex format, background color of the chat input attachment button
+    - `chatInputSendIcon` (String) -- icon resource (path to file) for the chat input send button
+    - `chatInputSendIconTint` (String) -- in hex format, tint color of the chat input send button icon
+    - `chatInputSendDisabledIconTint` -- in hex format, tint color of the disabled chat input send button icon
+    - `chatInputSendBackgroundDrawable` (String) -- drawable resource (path to file) for the chat input send button background
+    - `chatInputSendBackgroundColor` (String) -- in hex format, background color of the chat input send button
+    - `chatInputSeparatorLineColor` (String) -- in hex format, separator line color between the chat and the chat input
+    - `chatInputSeparatorLineVisible` (Boolean) -- whether the separator line between the chat and the chat input is visible
+    - `chatInputCursorColor` (String) -- in hex format, chat input cursor color
+    - `chatInputCharCounterTextAppearance` (String) -- text appearance for the chat input character counter (Android only)
+    - `chatInputCharCounterDefaultColor` (String) -- in hex format, chat input character counter color when the character count is within the limit
+    - `chatInputCharCounterAlertColor` (String) -- in hex format, chat input character counter color when the character count exceeds the limit
 
 ## Toolbar Json fields
-- `backgroundColor` (String) -- in hex format, background of toolbar
-- `navigationIcon` (String) -- back icon resource (path to file)
-- `navigationIconTint` (String) -- tint of back icon
-- `titleTextAppearance` (String) -- text appearance of toolbar title
-- `titleTextColor` (String) -- in hex format, color of toolbar title
+- `backgroundColor` (String) -- in hex format, toolbar background color
+- `navigationIcon` (String) -- icon resource (path to file) for the navigation button
+- `navigationIconTint` (String) -- in hex format, navigation icon tint color
+- `titleTextAppearance` (String) -- text appearance for the toolbar title
+- `titleTextColor` (String) -- in hex format, toolbar title text color
 - `titleText` (String) -- toolbar title text
-- `titleCentered` (Boolean) -- indicating if toolbar text is centered
-- `subtitleTextAppearance` (String) -- text appearance of toolbar subtitle, android only
-- `subtitleTextColor` (String) -- in hex format, color of subtitle, android only
-- `subtitleText` (String) -- subtitle text, android only
-- `subtitleCentered` (Boolean) -- indicating if subtitle text is centered, android only
+- `titleCentered` (Boolean) -- whether the toolbar title is centered
+- `subtitleTextAppearance` (String) -- text appearance for the toolbar subtitle, Android only
+- `subtitleTextColor` (String) -- in hex format, toolbar subtitle text color, Android only
+- `subtitleText` (String) -- toolbar subtitle text, Android only
+- `subtitleCentered` (Boolean) -- whether the toolbar subtitle is centered, Android only
 
 Note: Same style can be achieved in a xml format of android styles. Define your own [theme](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#theme).
 
