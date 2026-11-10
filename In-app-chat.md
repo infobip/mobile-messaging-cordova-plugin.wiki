@@ -165,12 +165,31 @@ To set Livechat theme in In-app chat you must:
 2. Once you know the names of your themes, you can use them with `MobileMessaging.setWidgetTheme()` function.
 
 # Handle notification taps
-Mobile Messaging Plugin has `notificationTapped` event, which will be sent when user opens the app by tapping on the notification alert. Note that chat messages may be recognised by `chat` attribute:
+
+The `inAppChatPushNavigationEnabled` option in the `MobileMessaging.init()` configuration controls whether tapping a chat push notification navigates to In-app chat automatically. It is `false` by default. With the option omitted or set to `false`, the tap opens the app without automatically showing the In-app chat screen, so your app can decide where to navigate.
+
+Set the option to `true` to enable automatic navigation:
 
 ```javascript
-MobileMessaging.register("notificationTapped", function(message) {
-  if (message.chat) {
-     console.log('Chat message tapped', message);
+MobileMessaging.init({
+  applicationCode: '<Your app code>',
+  inAppChatEnabled: true,
+  inAppChatPushNavigationEnabled: true,
+});
+```
+
+When enabled, a chat push notification tap opens the In-app chat screen. If the notification identifies a thread and the chat is configured for multiple threads, the screen opens in that thread.
+
+### Notification tap event
+
+The plugin emits `notificationTapped` when the user taps a notification, whether automatic chat navigation is enabled or disabled. The callback receives the tapped message; check its `chat` field to recognize a chat notification.
+
+When automatic navigation is disabled, you can use this event to decide whether to show In-app chat or another screen. When automatic navigation is enabled, avoid opening another chat screen from the callback for the same notification.
+
+```javascript
+MobileMessaging.register('notificationTapped', function(message) {
+  if (message.chat === true) {
+    // Handle the chat notification tap if your app manages navigation.
   }
 });
 ```
