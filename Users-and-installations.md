@@ -222,6 +222,8 @@ Following restrictions apply:
 * Email: string, format described in https://tools.ietf.org/html/rfc2822, i.e. `"user@mail.com"`)
 * Phone number: string, https://en.wikipedia.org/wiki/E.164, i.e. `"38516419710"`)
 
+User data fields also have length and count limits (for example, `firstName` can have at most 255 characters). See [User data field validation](User-data-field-validation) for the full list.
+
 It is also possible to set User attributes on personalization using UserAttributes. It will override any existing values, so use carefully.
 
 ```javascript
