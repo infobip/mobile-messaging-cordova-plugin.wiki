@@ -21,6 +21,7 @@
 * [Privacy settings](Privacy-settings)
 * [In-app chat](In-app-chat)
 * Migration guides
+  - [Migration guide to version 8.8.x](Migration-to-version-8.8.x)
   - [Migration guide to version 8.5.x](Migration-to-version-8.5.x)
   - [Migration guide to version 8.3.x](Migration-to-version-8.3.x)
   - [Migration guide to version 8.1.x](Migration-to-version-8.1.x)
