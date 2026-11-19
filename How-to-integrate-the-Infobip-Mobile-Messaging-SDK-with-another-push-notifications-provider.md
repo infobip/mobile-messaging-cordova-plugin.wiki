@@ -61,6 +61,10 @@ guidance, please refer to the [Infobip Android SDK documentation](https://github
 > <hook type="after_prepare" src="hooks/remove-fcm-service.js"/>
 > ```
 
+The SDK can replace the FCM token during depersonalization and repersonalization. Your custom `FirebaseMessagingService` must forward new tokens to Infobip and any other push providers that use the shared token.
+
+If your application manages the token itself, set `android.appManagedFcmTokenLifecycle` to `true` to prevent these SDK-driven token operations. The default is `false`. See the [Cordova configuration example](FCM-token-handling-on-depersonalization) and the native Android guide, [FCM token handling on depersonalization](https://github.com/infobip/mobile-messaging-sdk-android/wiki/FCM-token-handling-on-depersonalization), for detailed behavior and application responsibilities.
+
 ### Push Notification Permission Handling
 To be able to receive push notifications, you need to ask for push notification permission on Android 13 and above.
 Infobip Mobile Messaging SDK won't automatically ask for push notification permission on Android 13 and above. If you want to 

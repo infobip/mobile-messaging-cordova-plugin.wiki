@@ -324,6 +324,8 @@ You can use External User ID to uniquely target your user. External User ID is m
 
 You can `depersonalize` current installation to detach it from current user profile so that the user won't receive messages when targeted by any person attribute.
 
+On Android, after successful depersonalization, the SDK deletes the FCM token and requests a new one by default. If your application manages the FCM token itself, see [FCM token handling on depersonalization](FCM-token-handling-on-depersonalization).
+
 ```javascript
 MobileMessaging.depersonalize(function() {
 
