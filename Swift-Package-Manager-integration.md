@@ -1,21 +1,18 @@
 # Swift Package Manager Integration
 
-Starting from plugin version **8.5.0**, the iOS side of the Mobile Messaging Cordova plugin supports **Swift Package Manager (SPM)** as the dependency manager, in addition to the existing CocoaPods integration.
-
-> **CocoaPods will still be fully supported until December 2nd, 2026, when they will be scheduled to become permanently read-only.** If you are not ready to migrate or your toolchain requires cordova-ios v7, you can continue using CocoaPods and will receive all plugin updates as before. Until then, no action is required. After December 2nd, the iOS side of the plugin will only be updated with Swift Package Manager.
----
+Mobile Messaging Cordova plugin **8.5.0** was the first release to support Swift Package Manager (SPM) alongside CocoaPods. Starting with plugin **9.0.0**, SPM is the only supported integration on iOS.
 
 ## Background
 
-The plugin now ships both a `Package.swift` manifest (for SPM) and a `<podspec>` block in `plugin.xml` (for CocoaPods). Which one is used depends entirely on your version of **cordova-ios**:
+| Plugin version | cordova-ios version | Dependency manager used |
+|---|---|---|
+| **8.5.0 through 8.x** | **8.0.0 or newer** | Swift Package Manager (`Package.swift`) |
+| **8.5.0 through 8.x** | **7.x** | CocoaPods (`<podspec>` in `plugin.xml`; legacy) |
+| **9.x** | **8.0.0 or newer** | Swift Package Manager only (`Package.swift`) |
 
-| cordova-ios version | Dependency manager used |
-|---|---|
-| **v7.x** | CocoaPods (`<podspec>`) |
-| **v8.x and above** | Swift Package Manager (`Package.swift`) |
+In the 8.5+ release line before 9.0.0, the plugin ships both dependency declarations. The installed `cordova-ios` version determines which one is used when you add the iOS platform; there is no separate plugin setting to toggle. Plugin 9.0.0 removes the `<podspec>` and cannot be used with cordova-ios 7.
 
-- No changes to your `config.xml` or plugin configuration are needed, as the correct path is selected automatically at `cordova platform add ios` time.
-- In case Swift Package Manager is not available in application, CocoaPods will be used.
+See the [8.5.x migration guide](Migration-to-version-8.5.x) for the introduction of dual support and the [9.0.x migration guide](Migration-to-version-9.0.x) for the removal of CocoaPods.
 
 ---
 
@@ -36,16 +33,36 @@ The official release notes for Cordova iOS v8 can be found [here](https://cordov
 
 ### 1. Update the packages
 
-In your project's `package.json`, update the `cordova-ios` and the `com-infobip-plugins-mobilemessaging` plugin version:
+Choose the plugin major version you want to use. Both paths below use cordova-ios 8 and SPM.
+
+- [Stay on plugin 8.x](#stay-on-plugin-8x)
+- [Use plugin 9.x](#use-plugin-9x)
+
+#### Stay on plugin 8.x
+
+In `package.json`, use plugin 8.5.0 or later in the 8.x line. If you are already on a compatible 8.x release, keep your plugin version; you only need to move the iOS platform to cordova-ios 8.
 
 ```json
 "devDependencies": {
     "cordova-ios": "^8.0.0",
-    "com-infobip-plugins-mobilemessaging": "^8.5.0" // or above
+    "com-infobip-plugins-mobilemessaging": "^8.5.0"
 }
 ```
 
-Then install:
+Use `~8.5.0` instead if you specifically want to stay on 8.5.x.
+
+#### Use plugin 9.x
+
+For a new integration on 9.x or an upgrade from 8.x to the SPM-only release, use:
+
+```json
+"devDependencies": {
+    "cordova-ios": "^8.0.0",
+    "com-infobip-plugins-mobilemessaging": "^9.0.0"
+}
+```
+
+After choosing either version, install:
 
 ```bash
 npm install
@@ -70,19 +87,18 @@ cordova platform remove ios
 cordova platform add ios
 ```
 
-During `cordova platform add ios`, messages from SPM resolving packages instead of CocoaPods running `pod install` will be shown, along with the Notification Service Extension (NSE) being added to the new project.
-The MobileMessaging SDK and its dependencies are fetched via SPM from the [mobile-messaging-sdk-ios](https://github.com/infobip/mobile-messaging-sdk-ios) repository.
+Cordova configures the Swift package integration for the regenerated platform. If `IOS_EXTENSION_APP_GROUP` is set, the plugin also adds the Notification Service Extension (NSE). Xcode resolves the Mobile Messaging SDK and its dependencies through SwiftPM when building.
 
 
 ### 4. Open and build
 
-Open the generated `App.xcworkspace` in Xcode and build normally. No Podfile or `pod install` is involved.
+Open the generated iOS `App.xcodeproj` in Xcode and build normally. This plugin does not require a Podfile or `pod install`.
 
 ---
 
 ## What changes with SPM
 
-| | CocoaPods (cordova-ios v7) | SPM (cordova-ios v8+) |
+| | CocoaPods (cordova-ios v7, **DEPRECATED**, plugin before 9.0.0) | SPM (cordova-ios v8+) |
 |---|---|---|
 | Dependency resolution | `pod install` at prepare time | Xcode resolves packages at build time |
 | Lockfile | `Podfile.lock` | `Package.resolved` |
@@ -90,26 +106,29 @@ Open the generated `App.xcworkspace` in Xcode and build normally. No Podfile or 
 
 ---
 
-## Notification Service Extension
+## Notification delegate
 
-If you use the Notification Service Extension (for delivery improvements and rich push), the setup is the same regardless of which dependency manager you use. The `IOS_EXTENSION_APP_GROUP` configuration in the application's `config.xml` file needs to be set, and the plugin handles the rest automatically.
+On both plugin versions, the standard Cordova integration installs the notification delegate automatically. No app-level import or installer call is required.
 
-With CocoaPods, the extension pod is added to the Podfile. With SPM, the extension dependency is resolved through the same `Package.swift`.
+On **9.x**, the native SDK provides `MobileMessagingPluginApplicationDelegate` through the `MobileMessaging` module. If your own Swift code calls the delegate directly on 9.x, use `import MobileMessaging`. This import is not a migration step for 8.x.
 
 ---
 
-## Staying on CocoaPods
+## Notification Service Extension
 
-If you are not ready to migrate, simply keep cordova-ios v7 in your project. No changes to the plugin are needed. The `<podspec>` block remains in `plugin.xml` and CocoaPods will continue to be used exactly as before.
+If you use the Notification Service Extension (for delivery improvements and rich push), the `IOS_EXTENSION_APP_GROUP` configuration in the application's `config.xml` file needs to be set, and the plugin handles the rest automatically with the `after_prepare` hook.
 
-```json
-"devDependencies": {
-    "cordova-ios": "^7.1.1"
-}
-```
+> ### Notice
+> CocoaPods only (**DEPRECATED**, plugin versions before 9.0.0): the extension pod was added to the Podfile.
 
-The plugin will receive updates, including new features and bug fixes with the CocoaPods integration, until the official CocoaPods Trunk becomes permanently read-only.
-After that period, the iOS part of the plugin will receive regular updates only via Swift Package Manager.
+---
+
+## Staying on Cordova iOS 7 (historical)
+
+> ### Notice
+> CocoaPods is supported only by plugin versions before 9.0.0. If you must remain on cordova-ios v7, stay on a pre-9 release (for example, plugin 8.x). These versions are legacy and will not receive new iOS SDK updates; plugin 9.0.0 and later require cordova-ios v8+ and SPM.
+
+Do not upgrade to plugin 9.0.0 while remaining on cordova-ios v7. Upgrade Cordova iOS to v8 or later before moving to plugin 9.0.0.
 
 ---
 
@@ -125,9 +144,9 @@ If you see a warning about deployment target being too low (e.g. 11.0), ensure y
 
 ### Still seeing CocoaPods being used after upgrading cordova-ios
 
-Run a full platform remove/add to ensure the platform directory is regenerated with the new cordova-ios version:
+Check that the app uses plugin **8.5.0 or newer** with **cordova-ios 8 or newer**. An 8.x app still on cordova-ios 7 uses CocoaPods by design. If the iOS platform was generated before the upgrade, save any changes under `platforms/ios` before removing and re-adding it:
 
 ```bash
 cordova platform remove ios
-cordova platform add ios
+cordova platform add ios@8
 ```

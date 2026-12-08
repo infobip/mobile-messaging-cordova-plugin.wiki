@@ -28,7 +28,7 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
 
 ## Enabling Notification Service Extension in iOS for rich content and reliable delivery
 
-Starting with version 8.3.0, the Notification Service Extension is automatically integrated into your Xcode project by the plugin's `after_prepare` hook. No manual Xcode project modifications or Podfile changes are required.
+Starting with version 8.3.0, the Notification Service Extension is automatically integrated into your Xcode project by the plugin's `after_prepare` hook. No manual Xcode project modifications are required.
 
 1. Add `IOS_EXTENSION_APP_GROUP` variable to the plugin section of your `config.xml`, along with required iOS preferences:
    ```xml
@@ -45,31 +45,32 @@ Starting with version 8.3.0, the Notification Service Extension is automatically
    ...
    ```
 
-2. Run `cordova platform add ios` (for new projects) or `cordova prepare ios` (if the iOS platform is already added). The plugin will automatically:
-   - Create the `MobileMessagingNotificationServiceExtension` target in your Xcode project
-   - Create entitlements with the App Group for both main app and extension
-   - Set the App Group in the main app's `Info.plist`
-   - Add the `MobileMessagingNotificationExtension` pod to the Podfile
-   - Run `pod install`
+2. Run `cordova platform add ios` (new projects) or `cordova prepare ios` (if the iOS platform is already added). When `IOS_EXTENSION_APP_GROUP` is set, the plugin automatically:
+   - Creates the `MobileMessagingNotificationServiceExtension` target in your Xcode project, with its `NotificationService.swift` and `Info.plist` in `platforms/ios/NotificationServiceExtension/`
+   - Adds the App Group to the entitlements of both the main app and the extension
+   - Sets the App Group in the main app's `Info.plist` (`com.mobilemessaging.app_group`)
+   - Links the SDK's `MobileMessagingNotificationExtension` library to the extension. It is resolved with Swift Package Manager through the plugin's Swift package, which already depends on the Mobile Messaging iOS SDK, so you don't need to add any package yourself.
 
 3. Open the project in Xcode and configure signing for **both** the main app target and the `MobileMessagingNotificationServiceExtension` target (select your Team and configure provisioning profiles). The development team is automatically copied from the main target, but you may need to verify it.
 
-4. The generated Podfile should look similar to this:
-    ```ruby
-    use_frameworks!
-    platform :ios, '15.0'
-    target 'YourProjectsMainTarget' do
-        project 'YourProjectsMainTarget.xcodeproj'
-        pod 'MobileMessaging', '~> 15.0'
-        pod 'MobileMessaging/InAppChat', '~> 15.0'
-        pod 'MobileMessaging/Inbox', '~> 15.0'
-    end
+> ### Notice
+> CocoaPods integration (cordova-ios v7) is **DEPRECATED** and not supported from plugin version 9.0.0 onwards. For plugin versions before 9.0.0 using CocoaPods, the plugin also added the `MobileMessagingNotificationExtension` pod to the Podfile and ran `pod install`; the generated Podfile looked similar to this:
 
-    target 'MobileMessagingNotificationServiceExtension' do
-        project 'YourProjectsMainTarget.xcodeproj'
-        pod 'MobileMessagingNotificationExtension', '~> 15.0'
-    end
-    ```
+```ruby
+use_frameworks!
+platform :ios, '15.0'
+target 'YourProjectsMainTarget' do
+    project 'YourProjectsMainTarget.xcodeproj'
+    pod 'MobileMessaging', '~> 15.0'
+    pod 'MobileMessaging/InAppChat', '~> 15.0'
+    pod 'MobileMessaging/Inbox', '~> 15.0'
+end
+
+target 'MobileMessagingNotificationServiceExtension' do
+    project 'YourProjectsMainTarget.xcodeproj'
+    pod 'MobileMessagingNotificationExtension', '~> 15.0'
+end
+```
 
 ### Troubleshooting and Customising Push Notification Content
    > ### Notice

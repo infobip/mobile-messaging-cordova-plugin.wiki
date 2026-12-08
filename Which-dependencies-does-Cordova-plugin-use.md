@@ -58,14 +58,17 @@ When building with Huawei HMS support (for devices without Google Play Services)
 
 ## iOS Native Dependencies
 
-These dependencies are specified in [`ios/infobip_mobilemessaging.podspec`](https://github.com/infobip/mobile-messaging-flutter-plugin/blob/main/ios/infobip_mobilemessaging.podspec):
+These dependencies are specified in the plugin's Swift Package Manager manifest [`Package.swift`](https://github.com/infobip/mobile-messaging-cordova-plugin/blob/master/Package.swift). The `MobileMessagingNotificationExtension` module is linked to the Notification Service Extension target by the plugin's `after_prepare` hook.
 
-| Library                                                                          | License    | Links                                                                                           |
-|----------------------------------------------------------------------------------|------------|-------------------------------------------------------------------------------------------------|
-| [Cordova](https://github.com/apache/cordova-ios)                                 | Apache 2.0 | [License](https://github.com/apache/cordova-ios/blob/master/LICENSE)                            |
-| [MobileMessaging/Core](https://github.com/infobip/mobile-messaging-sdk-ios)      | Apache 2.0 | [License](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/LICENSE)              |
-| [MobileMessaging/InAppChat](https://github.com/infobip/mobile-messaging-sdk-ios) | Apache 2.0 | [License](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/LICENSE)              |
-| [MobileMessaging/Inbox](https://github.com/infobip/mobile-messaging-sdk-ios)     | Apache 2.0 | [License](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/LICENSE)              |
-| [MobileMessaging/WebRTCUI](https://github.com/infobip/mobile-messaging-sdk-ios)  | Apache 2.0 | [License](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/LICENSE) *(optional)* |
+| Library                                                                                             | License    | Links                                                                              |
+|-----------------------------------------------------------------------------------------------------|------------|------------------------------------------------------------------------------------|
+| [Cordova](https://github.com/apache/cordova-ios)                                                    | Apache 2.0 | [License](https://github.com/apache/cordova-ios/blob/master/LICENSE)               |
+| [MobileMessaging](https://github.com/infobip/mobile-messaging-sdk-ios)                              | Apache 2.0 | [License](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/LICENSE) |
+| [InAppChat](https://github.com/infobip/mobile-messaging-sdk-ios)                                    | Apache 2.0 | [License](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/LICENSE) |
+| [MobileMessagingInbox](https://github.com/infobip/mobile-messaging-sdk-ios)                         | Apache 2.0 | [License](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/LICENSE) |
+| [MobileMessagingNotificationExtension](https://github.com/infobip/mobile-messaging-sdk-ios)         | Apache 2.0 | [License](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/LICENSE) |
+
+> ### Notice
+> Before plugin version 9.0.0, the iOS dependencies could also be integrated via CocoaPods (cordova-ios v7, now **DEPRECATED**), using the `MobileMessaging`, `MobileMessaging/InAppChat` and `MobileMessaging/Inbox` pods declared in `plugin.xml`.
 
 **Note**: The MobileMessaging iOS SDK includes vendored dependencies in its repository. For details about iOS SDK dependencies including the vendor folder, see [Which dependencies does iOS SDK use?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Which-dependencies-does-iOS-SDK-use)
