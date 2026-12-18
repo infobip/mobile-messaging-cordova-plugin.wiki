@@ -12,17 +12,21 @@ To continue using Infobip's Mobile Messaging solutions with the newest features 
 
 - [Intro](#intro)
 - [Display In-app chat screen](#display-in-app-chat-screen)
-- [Customize In-app chat](#customize-in-app-chat)
-- [Handle notification taps](#handle-notification-taps)
+  - [Check chat availability before displaying](#check-chat-availability-before-displaying)
+- [Push notifications](#push-notifications)
+  - [Handle notification taps](#handle-notification-taps)
+  - [Unread notifications counter](#unread-notifications-counter)
+- [In-app chat events](#in-app-chat-events)
 - [Sending attachments](#sending-attachments)
 - [Attachments preview](#attachments-preview)
 - [Supported attachment types](#supported-attachment-types)
-- [Unread chat push messages counter](#unread-chat-push-messages-counter)
 - [Changing localization](#changing-localization)
-- [In-app chat events](#in-app-chat-events)
 - [Sending Contextual Data](#sending-contextual-data)
 - [Authenticated chat](#authenticated-chat)
 - [Handle chat errors](#handle-chat-errors)
+- [In-app chat UI](#in-app-chat-ui)
+  - [New design](#new-design)
+  - [Legacy design](#legacy-design)
 
 # Intro
 To setup In-app chat for Mobile Messaging plugin, put `inAppChatEnabled: true` in configuration:
@@ -44,10 +48,10 @@ MobileMessaging.showChat(null)
 
 <table class="image">
 <tr>
-<td width=50%><img src="images/InAppChat-Android.png?raw=true" alt="android_chat_screen"/></td>
-<td width=50%><img src="images/InAppChat-iOS.PNG?raw=true" alt="ios_chat_screen"/></td>
+<td width=50%><img src="images/InAppChatNewDesign.png" alt="android_chat_screen"/></td>
+<td width=50%><img src="images/InAppChat-iOS.PNG" alt="ios_chat_screen"/></td>
 </tr>
-<caption align="bottom"><b>Examples of android and iOS in-app-chat</b></caption>
+<caption align="bottom"><b>Examples of Android and iOS In-app chat</b></caption>
 </table>
 You can configure presenting options for iOS, so that in-app chat screen will be displayed with toolbar and x button for iOS.
 
@@ -76,96 +80,9 @@ MobileMessaging.isChatAvailable(function(isAvailable) {
 
 You can also monitor chat availability changes in real-time by subscribing to the `inAppChat.availabilityUpdated` event. See [In-app chat events](#in-app-chat-events) for more details on event registration.
 
-# Customize In-app chat
-You can define your own custom appearance for chat view by passing json containing predefined fields to `MobileMessaging.setChatCustomization();`. Call this method before loading the chat, once our SDK has been initialised, for the changes to be applied.
-We offer an example on chat customization in the [example application](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/How-to-start-Example-application).
+# Push notifications
 
-## Json object fields
-- Status bar
-    - `chatStatusBarBackgroundColor` (String) -- in hex format, status bar background color, Android only
-    - `chatStatusBarIconsColorMode` (String) -- one of `dark` or `light`, status bar icon color mode
-- Toolbar
-    - `chatToolbar` (Object) -- a [Toolbar Json fields](##toolbar-json-fields), used in the chat screen
-    - `attachmentPreviewToolbar` (Object) -- a [Toolbar Json fields](##toolbar-json-fields), used in the attachment preview screen
-    - `attachmentPreviewToolbarSaveMenuItemIcon` (String) -- icon resource (path to file) for the Save menu item in the attachment preview toolbar, Android only
-    - `attachmentPreviewToolbarMenuItemsIconTint` (String) -- in hex format, tint color of attachment preview toolbar menu item icons
-- Network Connection Error (displayed as a snackbar when the internet connection is lost)
-    - `networkErrorText` (String) -- network connection error text
-    - `networkErrorTextColor` (String) -- in hex format, network connection error text color
-    - `networkErrorTextAppearance` (String) -- text appearance for network connection error text, Android only
-    - `networkErrorLabelBackgroundColor` (String) -- in hex format, network connection error background color
-    - `networkErrorIcon` (String) -- Android only. Icon resource (path to file) for the network connection error
-    - `networkErrorIconTint` (String) -- Android only. In hex format, tint color of the network connection error icon
-- Chat Error Banner (displayed for chat operation errors like message send failures)
-    - `chatBannerErrorTextColor` (String) -- in hex format, chat error banner text color
-    - `chatBannerErrorTextAppearance` (String) -- text appearance for chat error banner text, Android only
-    - `chatBannerErrorBackgroundColor` (String) -- in hex format, chat error banner background color
-    - `chatBannerErrorIcon` (String) -- Android only. Icon resource (path to file) for the chat error banner
-    - `chatBannerErrorIconTint` (String) -- Android only. In hex format, tint color of the chat error banner icon
-- Full Screen Error (displayed when chat fails to load completely)
-    - `chatFullScreenErrorTitleText` (String) -- full screen error title text
-    - `chatFullScreenErrorTitleTextColor` (String) -- in hex format, full screen error title text color
-    - `chatFullScreenErrorTitleTextAppearance` (String) -- text appearance for full screen error title text, Android only
-    - `chatFullScreenErrorDescriptionText` (String) -- full screen error description text
-    - `chatFullScreenErrorDescriptionTextColor` (String) -- in hex format, full screen error description text color
-    - `chatFullScreenErrorDescriptionTextAppearance` (String) -- text appearance for full screen error description text
-    - `chatFullScreenErrorBackgroundColor` (String) -- in hex format, full screen error background color
-    - `chatFullScreenErrorIcon` (String) -- icon resource (path to file) for the full screen error
-    - `chatFullScreenErrorIconTint` (String) -- in hex format, tint color of the full screen error icon
-    - `chatFullScreenErrorRefreshButtonText` (String) -- full screen error refresh button text
-    - `chatFullScreenErrorRefreshButtonTextColor` (String) -- in hex format, full screen error refresh button text color
-    - `chatFullScreenErrorRefreshButtonVisible` (Boolean) -- whether the full screen error refresh button is visible
-- Chat
-    - `chatBackgroundColor` (String) -- in hex format, chat background color
-    - `chatProgressBarColor` (String) -- in hex format, chat loading progress bar color
-- Input
-    - `chatInputTextAppearance` (String) -- text appearance for chat input text, Android only
-    - `chatInputTextColor` (String) -- in hex format, chat input text color
-    - `chatInputBackgroundColor` (String) -- in hex format, chat input background color
-    - `chatInputHintText` (String) -- chat input hint text (placeholder)
-    - `chatInputHintTextColor` (String) -- in hex format, chat input hint text color
-    - `chatInputAttachmentIcon` (String) -- icon resource (path to file) for the chat input attachment button
-    - `chatInputAttachmentIconTint` (String) -- in hex format, tint color of the chat input attachment button icon
-    - `chatInputAttachmentDisabledIconTint` -- in hex format, tint color of the disabled chat input attachment button icon
-    - `chatInputAttachmentBackgroundDrawable` (String) -- drawable resource (path to file) for the chat input attachment button background
-    - `chatInputAttachmentBackgroundColor` (String) -- in hex format, background color of the chat input attachment button
-    - `chatInputSendIcon` (String) -- icon resource (path to file) for the chat input send button
-    - `chatInputSendIconTint` (String) -- in hex format, tint color of the chat input send button icon
-    - `chatInputSendDisabledIconTint` -- in hex format, tint color of the disabled chat input send button icon
-    - `chatInputSendBackgroundDrawable` (String) -- drawable resource (path to file) for the chat input send button background
-    - `chatInputSendBackgroundColor` (String) -- in hex format, background color of the chat input send button
-    - `chatInputSeparatorLineColor` (String) -- in hex format, separator line color between the chat and the chat input
-    - `chatInputSeparatorLineVisible` (Boolean) -- whether the separator line between the chat and the chat input is visible
-    - `chatInputCursorColor` (String) -- in hex format, chat input cursor color
-    - `chatInputCharCounterTextAppearance` (String) -- text appearance for the chat input character counter (Android only)
-    - `chatInputCharCounterDefaultColor` (String) -- in hex format, chat input character counter color when the character count is within the limit
-    - `chatInputCharCounterAlertColor` (String) -- in hex format, chat input character counter color when the character count exceeds the limit
-
-## Toolbar Json fields
-- `backgroundColor` (String) -- in hex format, toolbar background color
-- `navigationIcon` (String) -- icon resource (path to file) for the navigation button
-- `navigationIconTint` (String) -- in hex format, navigation icon tint color
-- `titleTextAppearance` (String) -- text appearance for the toolbar title
-- `titleTextColor` (String) -- in hex format, toolbar title text color
-- `titleText` (String) -- toolbar title text
-- `titleCentered` (Boolean) -- whether the toolbar title is centered
-- `subtitleTextAppearance` (String) -- text appearance for the toolbar subtitle, Android only
-- `subtitleTextColor` (String) -- in hex format, toolbar subtitle text color, Android only
-- `subtitleText` (String) -- toolbar subtitle text, Android only
-- `subtitleCentered` (Boolean) -- whether the toolbar subtitle is centered, Android only
-
-Note: Same style can be achieved in a xml format of android styles. Define your own [theme](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#theme).
-
-## Livechat widget theme
-
-Livechat widget themes are defined on the [Live chat widget setup page](https://portal.infobip.com/apps/livechat/widgets) on Infobip Portal. You can define multiple custom themes and customize various widget attributes, read [Livechat documentation](https://www.infobip.com/docs/live-chat/widget-customization) to get information about all possible widget customization options.
-
-To set Livechat theme in In-app chat you must:
-1. Define the name and values of your theme(s) in a JSON format, under widget section _Theme_ -> _Advanced Customization_, in Infobip Portal.
-2. Once you know the names of your themes, you can use them with `MobileMessaging.setWidgetTheme()` function.
-
-# Handle notification taps
-
+## Handle notification taps
 The `inAppChatPushNavigationEnabled` option in the `MobileMessaging.init()` configuration controls whether tapping a chat push notification navigates to In-app chat automatically. It is `false` by default. With the option omitted or set to `false`, the tap opens the app without automatically showing the In-app chat screen, so your app can decide where to navigate.
 
 Set the option to `true` to enable automatic navigation:
@@ -191,6 +108,38 @@ MobileMessaging.register('notificationTapped', function(message) {
   if (message.chat === true) {
     // Handle the chat notification tap if your app manages navigation.
   }
+});
+```
+
+## Unread notifications counter
+
+Starting from version 2.3.0, new API is available to get and reset current unread chat push messages counter. The counter increments each time the application receives chat push message (this usually happens when chat screen is inactive or the application is in background/terminated state).
+In order to get current counter value use following API:
+```javascript
+MobileMessaging.getMessageCounter((result) => {
+    console.log('Counter: ' + result);
+});
+```
+
+MobileMessaging SDK automatically resets the counter to 0 whenever user opens the chat screen. However, use the following API in case you need to manually reset the counter:
+```javascript
+MobileMessaging.resetMessageCounter();
+```
+
+# In-app chat events
+
+In-app chat library supports all [core SDK library events](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Library-events) plus following chat specific events:
+
+| Event                                     | Parameters | Description |
+|-------------------------------------------| --- | --- |
+| `inAppChat.unreadMessageCounterUpdated`   | Unread messages count | Triggered when number of unread messages is changed. |
+| `inAppChat.availabilityUpdated`           | Boolean telling if chat is available | Triggered when chat availability is updated.|
+
+Library events can be subscribed on using the following code snippet:
+
+```javascript
+MobileMessaging.register("inAppChat.availabilityUpdated", function(isAvailable) {
+  console.log('Chat availability changed: ' + isAvailable);
 });
 ```
 
@@ -232,38 +181,6 @@ For saving attachments to photo library you will need to add additional permissi
 # Supported attachment types
 * [Supported attachment types for iOS](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/In%E2%80%90app-chat#supported-attachment-types)
 * [Supported attachment types for Android](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#supported-attachment-types)
-
-# Unread chat push messages counter
-
-Starting from version 2.3.0, new API is available to get and reset current unread chat push messages counter. The counter increments each time the application receives chat push message (this usually happens when chat screen is inactive or the application is in background/terminated state).
-In order to get current counter value use following API:
-```javascript
-MobileMessaging.getMessageCounter((result) => {
-    console.log('Counter: ' + result);
-});
-```
-
-MobileMessaging SDK automatically resets the counter to 0 whenever user opens the chat screen. However, use the following API in case you need to manually reset the counter:
-```javascript
-MobileMessaging.resetMessageCounter();
-```
-
-# In-app chat events
-
-In-app chat library supports all [core SDK library events](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/Library-events) plus following chat specific events:
-
-| Event                                     | Parameters | Description |
-|-------------------------------------------| --- | --- |
-| `inAppChat.unreadMessageCounterUpdated`   | Unread messages count | Triggered when number of unread messages is changed. |
-| `inAppChat.availabilityUpdated`           | Boolean telling if chat is available | Triggered when chat availability is updated.|
-
-Library events can be subscribed on using the following code snippet:
-
-```javascript
-MobileMessaging.register("inAppChat.availabilityUpdated", function(isAvailable) {
-  console.log('Chat availability changed: ' + isAvailable);
-});
-```
 
 # Changing localization
 The predefined messages prompted within the In-app chat (such as status updates, button titles, input field prompt) by default are localized using system locale setting, but can be easily changed providing your locale string with the following formats: "es_ES", "es-ES", "es".
@@ -348,24 +265,19 @@ The In-app chat SDK displays three types of errors to users:
 
 1. **Full Screen Error** - Displayed as a full-screen view when the chat fails to load completely. Users can tap a "Refresh" button to retry loading the chat.
     - **Behavior:** This error is fully handled by the In-app chat SDK and will always be displayed when a critical loading failure occurs.
-    - **Customization:** You can only customize its appearance using [chat customization options](#customize-in-app-chat). You cannot prevent it from being shown.
 
 2. **Network Connection Error** - Displayed as a warning snackbar when the device loses internet connectivity.
     - **Behavior:** This error is shown by the default error handler.
-    - **Customization:** You can either:
-        - Use a custom exception handler to handle network errors yourself (the snackbar will not be shown)
-        - Use the default error handler and customize the snackbar appearance using [chat customization options](#customize-in-app-chat)
+    - **Customization:** You can use a custom exception handler to handle network errors yourself (the snackbar will not be shown)
 
 3. **Chat Error Banner** - Displayed as a banner for chat operation errors such as message send failures, API errors, or other non-critical issues.
     - **Behavior:** This error is shown by the default error handler.
-    - **Customization:** You can either:
-        - Use a custom exception handler to handle chat errors yourself (the banner will not be shown)
-        - Use the default error handler and customize the banner appearance using [chat customization options](#customize-in-app-chat)
+    - **Customization:** You can use a custom exception handler to handle chat errors yourself (the banner will not be shown)
 
 <p align="center">
-  <img src="images/ChatFullScreenError.jpeg" alt="Full Screen Error" width="250"/>
-  <img src="images/ChatNetworkError.jpeg" alt="Network Connection Error" width="250"/>
-  <img src="images/ChatBannerError.jpeg" alt="Chat Error Banner" width="250"/>
+  <img src="images/InAppChatNewDesignFullScreenError.png" alt="Full Screen Error" width="200"/>
+  <img src="images/InAppChatNewDesignNetworkError.png" alt="Network Connection Error" width="200"/>
+  <img src="images/InAppChatNewDesignSnackbarError.png" alt="Chat Error Banner" width="200"/>
 </p>
 
 ## Setting a custom exception handler
@@ -381,3 +293,142 @@ MobileMessaging.setChatExceptionHandler(
 );
 MobileMessaging.showChat();
 ```
+
+# In-app chat UI
+
+In-app chat supports two UI designs. The active design is selected in the LiveChat widget configuration on the [Infobip Portal](https://portal.infobip.com/apps/livechat/widgets):
+
+1. [**New design**](#new-design) - the modern design aligned with the LiveChat widget. Its colors are controlled by the widget configuration and the selected UI mode.
+2. [**Legacy design**](#legacy-design) - the original design with custom native styles and named widget themes. The legacy design and its customization APIs are **deprecated** and remain available only to support migration.
+
+> ### Warning:
+> The legacy design is deprecated. Use the [new design](#new-design) for new integrations and migrate existing customizations when possible. The `setUIMode()` API controls the new design's color mode; it does not enable or disable the new design.
+
+| New design - dark                                                            | New design - light                                                        | Legacy design                                                     |
+|------------------------------------------------------------------------------|---------------------------------------------------------------------------|-------------------------------------------------------------------|
+| <img src="images/InAppChatNewDesignDark.png" alt="New design dark UI mode"/> | <img src="images/InAppChatNewDesign.png" alt="New design light UI mode"/> | <img src="images/InAppChatLegacyDesign.png" alt="Legacy design"/> |
+
+## New design
+
+The new design provides a modern appearance shared by the native In-app chat components and the LiveChat widget. Enable it using the **Use new widget design** option under **Appearance** on the [Live Chat widget setup page](https://portal.infobip.com/apps/livechat/widgets). Configure the primary colors for its light and dark appearances in the same place.
+
+### Set the UI mode
+
+Use `MobileMessaging.setUIMode()` on Android and iOS to select a color mode for the new design:
+
+- `'light'` - always use the light appearance.
+- `'dark'` - always use the dark appearance.
+- `'auto'` - follow the device's system appearance.
+
+On **Android**, call this method after SDK initialization and **before** opening chat. It sets the mode for chat screens opened later, but does not update an already displayed chat. On **iOS**, it also updates the current chat.
+
+The success callback runs after the mode is set. Missing or unsupported values are delivered to the error callback. Open chat from the success callback to ensure the mode is set first.
+
+```javascript
+MobileMessaging.setUIMode('dark', function () {
+    MobileMessaging.showChat();
+}, function (error) {
+    console.error(error);
+});
+```
+
+To return to the system appearance, set `'auto'` before opening chat again on Android:
+
+```javascript
+MobileMessaging.setUIMode('auto');
+```
+
+## Legacy design
+
+> ### Deprecated:
+> The legacy design and its customization APIs, including `setChatCustomization()` and `setWidgetTheme()`, are deprecated. Use the [new design](#new-design) together with `setUIMode()` instead.
+
+The customization APIs and named widget themes below are retained temporarily for existing integrations. They do not enable the new design. `MobileMessaging.setWidgetTheme()` selects a named legacy widget theme; it does not select the design.
+
+### Customize In-app chat
+You can define your own custom appearance for chat view by passing json containing predefined fields to `MobileMessaging.setChatCustomization();`. Call this method before loading the chat, once our SDK has been initialised, for the changes to be applied.
+We offer an example on chat customization in the [example application](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki/How-to-start-Example-application).
+
+#### Json object fields
+- Status bar
+    - `chatStatusBarBackgroundColor` (String) -- in hex format, status bar background color, Android only
+    - `chatStatusBarIconsColorMode` (String) -- one of `dark` or `light`, status bar icon color mode
+- Toolbar
+    - `chatToolbar` (Object) -- a [Toolbar Json fields](#toolbar-json-fields), used in the chat screen
+    - `attachmentPreviewToolbar` (Object) -- a [Toolbar Json fields](#toolbar-json-fields), used in the attachment preview screen
+    - `attachmentPreviewToolbarSaveMenuItemIcon` (String) -- icon resource (path to file) for the Save menu item in the attachment preview toolbar, Android only
+    - `attachmentPreviewToolbarMenuItemsIconTint` (String) -- in hex format, tint color of attachment preview toolbar menu item icons
+- Network Connection Error (displayed as a snackbar when the internet connection is lost)
+    - `networkErrorText` (String) -- network connection error text
+    - `networkErrorTextColor` (String) -- in hex format, network connection error text color
+    - `networkErrorTextAppearance` (String) -- text appearance for network connection error text, Android only
+    - `networkErrorLabelBackgroundColor` (String) -- in hex format, network connection error background color
+    - `networkErrorIcon` (String) -- Android only. Icon resource (path to file) for the network connection error
+    - `networkErrorIconTint` (String) -- Android only. In hex format, tint color of the network connection error icon
+- Chat Error Banner (displayed for chat operation errors like message send failures)
+    - `chatBannerErrorTextColor` (String) -- in hex format, chat error banner text color
+    - `chatBannerErrorTextAppearance` (String) -- text appearance for chat error banner text, Android only
+    - `chatBannerErrorBackgroundColor` (String) -- in hex format, chat error banner background color
+    - `chatBannerErrorIcon` (String) -- Android only. Icon resource (path to file) for the chat error banner
+    - `chatBannerErrorIconTint` (String) -- Android only. In hex format, tint color of the chat error banner icon
+- Full Screen Error (displayed when chat fails to load completely)
+    - `chatFullScreenErrorTitleText` (String) -- full screen error title text
+    - `chatFullScreenErrorTitleTextColor` (String) -- in hex format, full screen error title text color
+    - `chatFullScreenErrorTitleTextAppearance` (String) -- text appearance for full screen error title text, Android only
+    - `chatFullScreenErrorDescriptionText` (String) -- full screen error description text
+    - `chatFullScreenErrorDescriptionTextColor` (String) -- in hex format, full screen error description text color
+    - `chatFullScreenErrorDescriptionTextAppearance` (String) -- text appearance for full screen error description text
+    - `chatFullScreenErrorBackgroundColor` (String) -- in hex format, full screen error background color
+    - `chatFullScreenErrorIcon` (String) -- icon resource (path to file) for the full screen error
+    - `chatFullScreenErrorIconTint` (String) -- in hex format, tint color of the full screen error icon
+    - `chatFullScreenErrorRefreshButtonText` (String) -- full screen error refresh button text
+    - `chatFullScreenErrorRefreshButtonTextColor` (String) -- in hex format, full screen error refresh button text color
+    - `chatFullScreenErrorRefreshButtonVisible` (Boolean) -- whether the full screen error refresh button is visible
+- Chat
+    - `chatBackgroundColor` (String) -- in hex format, chat background color
+    - `chatProgressBarColor` (String) -- in hex format, chat loading progress bar color
+- Input
+    - `chatInputTextAppearance` (String) -- text appearance for chat input text, Android only
+    - `chatInputTextColor` (String) -- in hex format, chat input text color
+    - `chatInputBackgroundColor` (String) -- in hex format, chat input background color
+    - `chatInputHintText` (String) -- chat input hint text (placeholder)
+    - `chatInputHintTextColor` (String) -- in hex format, chat input hint text color
+    - `chatInputAttachmentIcon` (String) -- icon resource (path to file) for the chat input attachment button
+    - `chatInputAttachmentIconTint` (String) -- in hex format, tint color of the chat input attachment button icon
+    - `chatInputAttachmentDisabledIconTint` -- in hex format, tint color of the disabled chat input attachment button icon
+    - `chatInputAttachmentBackgroundDrawable` (String) -- drawable resource (path to file) for the chat input attachment button background
+    - `chatInputAttachmentBackgroundColor` (String) -- in hex format, background color of the chat input attachment button
+    - `chatInputSendIcon` (String) -- icon resource (path to file) for the chat input send button
+    - `chatInputSendIconTint` (String) -- in hex format, tint color of the chat input send button icon
+    - `chatInputSendDisabledIconTint` -- in hex format, tint color of the disabled chat input send button icon
+    - `chatInputSendBackgroundDrawable` (String) -- drawable resource (path to file) for the chat input send button background
+    - `chatInputSendBackgroundColor` (String) -- in hex format, background color of the chat input send button
+    - `chatInputSeparatorLineColor` (String) -- in hex format, separator line color between the chat and the chat input
+    - `chatInputSeparatorLineVisible` (Boolean) -- whether the separator line between the chat and the chat input is visible
+    - `chatInputCursorColor` (String) -- in hex format, chat input cursor color
+    - `chatInputCharCounterTextAppearance` (String) -- text appearance for the chat input character counter (Android only)
+    - `chatInputCharCounterDefaultColor` (String) -- in hex format, chat input character counter color when the character count is within the limit
+    - `chatInputCharCounterAlertColor` (String) -- in hex format, chat input character counter color when the character count exceeds the limit
+
+#### Toolbar Json fields
+- `backgroundColor` (String) -- in hex format, toolbar background color
+- `navigationIcon` (String) -- icon resource (path to file) for the navigation button
+- `navigationIconTint` (String) -- in hex format, navigation icon tint color
+- `titleTextAppearance` (String) -- text appearance for the toolbar title
+- `titleTextColor` (String) -- in hex format, toolbar title text color
+- `titleText` (String) -- toolbar title text
+- `titleCentered` (Boolean) -- whether the toolbar title is centered
+- `subtitleTextAppearance` (String) -- text appearance for the toolbar subtitle, Android only
+- `subtitleTextColor` (String) -- in hex format, toolbar subtitle text color, Android only
+- `subtitleText` (String) -- toolbar subtitle text, Android only
+- `subtitleCentered` (Boolean) -- whether the toolbar subtitle is centered, Android only
+
+Note: Same style can be achieved in a xml format of android styles. Define your own [theme](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#theme).
+
+#### Livechat widget theme
+
+Livechat widget themes are defined on the [Live chat widget setup page](https://portal.infobip.com/apps/livechat/widgets) on Infobip Portal. You can define multiple custom themes and customize various widget attributes, read [Livechat documentation](https://www.infobip.com/docs/live-chat/widget-customization) to get information about all possible widget customization options.
+
+To set Livechat theme in In-app chat you must:
+1. Define the name and values of your theme(s) in a JSON format, under widget section _Theme_ -> _Advanced Customization_, in Infobip Portal.
+2. Once you know the names of your themes, you can use them with the deprecated `MobileMessaging.setWidgetTheme()` function while migrating.
